@@ -1,0 +1,55 @@
+{
+  "version": "1.2",
+  "source_sha256": "178ea3c109d69fbb882a57b0e6add38bc485e9660e8bffc4999b167e44c36a03",
+  "raw": 13535,
+  "clean": 12803,
+  "exclusions": {
+    "duplicate_description_keep_first_eligible": 715,
+    "duplicate_proposal_id_keep_first": 10,
+    "missing_description": 7
+  },
+  "partitions": {
+    "train": {
+      "documents": 10785,
+      "groups": 1
+    },
+    "validation": {
+      "documents": 1009,
+      "groups": 327
+    },
+    "test": {
+      "documents": 1009,
+      "groups": 330
+    }
+  },
+  "overlaps": {
+    "train/validation": {
+      "group": 0,
+      "source_row": 0,
+      "proposal": 0,
+      "author": 0,
+      "employee": 0,
+      "description": 0,
+      "workgroup": 187
+    },
+    "train/test": {
+      "group": 0,
+      "source_row": 0,
+      "proposal": 0,
+      "author": 0,
+      "employee": 0,
+      "description": 0,
+      "workgroup": 110
+    },
+    "validation/test": {
+      "group": 0,
+      "source_row": 0,
+      "proposal": 0,
+      "author": 0,
+      "employee": 0,
+      "description": 0,
+      "workgroup": 111
+    }
+  },
+  "tfidf_features": 44276
+}
