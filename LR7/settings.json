@@ -1,0 +1,82 @@
+{
+  "data_version": "1.2",
+  "fit_partition": "train",
+  "evaluation_partition": "validation",
+  "top_k": 3,
+  "relevant_min_grade": 2,
+  "ndcg_gain": "2**grade - 1",
+  "zero_score": "exclude",
+  "tie_break": "document_id_ascending",
+  "seed": null,
+  "registry_sha256": "178ea3c109d69fbb882a57b0e6add38bc485e9660e8bffc4999b167e44c36a03",
+  "corpus_sha256": {
+    "clean.csv": "fc3e2a0556f9e0cec2259aa2b4bec8154afc175d115d6740741502d79732d4c6",
+    "split.csv": "8d5d69834a22427ee673d9505be9e589e64f1469a8befc9118a18103925f5317",
+    "manifest.json": "661e39936cbbf76cbf9fb413f722721691e07659be25cdcda2317a121f362114",
+    "tfidf_train.json": "f07e9240ddbc3163bcf354c964fd08de20706eb1a4bc1b9d8ea912b2c0fcea93"
+  },
+  "lr6_sha256": {
+    "prepare.py": "21fad328546c44ec3d08ad46cd833776f74adcfb16a5cf57d2f6383ad262cfd6",
+    "queries.csv": "09d9b1902075867da3c5a27050dbb07e9bc3b0f72f981022b0d727e9766ff46c",
+    "results/annotations_final.csv": "ff70d2a764e622e7cc46fd824d96655da17982e740abd4140abb65237981ccc7"
+  },
+  "paraphrases": [
+    {
+      "query_id": "S01",
+      "reference_query_id": "Q01",
+      "query": "Темно у станка и детали плохо видны во время обработки"
+    },
+    {
+      "query_id": "S02",
+      "reference_query_id": "Q02",
+      "query": "Комплектующие должны быть под рукой чтобы оператор меньше ходил"
+    },
+    {
+      "query_id": "S03",
+      "reference_query_id": "Q03",
+      "query": "Отделить сварочный пост занавесом от летящих искр"
+    },
+    {
+      "query_id": "S04",
+      "reference_query_id": "Q04",
+      "query": "Быстрее фиксировать заготовку перед выполнением шва"
+    }
+  ],
+  "tfidf": {
+    "normalization": [
+      "NFKC",
+      "casefold",
+      "ё → е",
+      "collapse whitespace"
+    ],
+    "token_pattern": "(?u)\\b\\w+\\b",
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 2,
+    "smooth_idf": true,
+    "norm": "l2",
+    "input_feature": "description",
+    "number_of_features": 44276,
+    "similarity": "cosine"
+  },
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "scikit_learn": "1.8.0",
+    "platform": "Linux"
+  },
+  "document_counts": {
+    "train": 10785,
+    "validation": 1009,
+    "test": 1009
+  },
+  "evaluation_protocol": {
+    "metric_scope": "LR6 validation pairs with numeric grades",
+    "numeric_pairs": 19,
+    "unassessable_pairs_excluded": 1,
+    "full_validation": "diagnostics only, judged and unjudged hits reported separately"
+  }
+}
