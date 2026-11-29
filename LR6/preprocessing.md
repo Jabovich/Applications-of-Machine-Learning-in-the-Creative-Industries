@@ -5,9 +5,9 @@
 ```bash
 python -m pip install -r requirements.txt
 export KAIZEN_CSV='/путь/к/КП реестр(4).csv'
-python prepare.py --source "$KAIZEN_CSV" --out ../Kaizen_LR6_private \
+python prepare.py --source "$KAIZEN_CSV" --out ../LR6_private \
   --expected-sha256 178ea3c109d69fbb882a57b0e6add38bc485e9660e8bffc4999b167e44c36a03
-python check_pilot.py --corpus ../Kaizen_LR6_private --out results
+python check_pilot.py --corpus ../LR6_private --out results
 python -m unittest -v
 ```
 
@@ -22,11 +22,11 @@ python -m unittest -v
 
 | Файл | Использование |
 | --- | --- |
-| `Kaizen_LR6_private/clean.csv` | Поисковые документы, 12 803 строки |
-| `Kaizen_LR6_private/split.csv` | Присоедините к clean по `document_id`, один к одному |
-| `Kaizen_LR6_private/tfidf_train.json` | Упорядоченные термины и веса IDF для аудита |
-| `Kaizen_LR6_private/exclusions.csv` | Причины отбора и ссылка на сохранённую запись для повторов |
-| `Kaizen_LR6_private/review_packet.csv` | 20 пар с описаниями и пустыми полями для независимой проверки |
+| `LR6_private/clean.csv` | Поисковые документы, 12 803 строки |
+| `LR6_private/split.csv` | Присоедините к clean по `document_id`, один к одному |
+| `LR6_private/tfidf_train.json` | Упорядоченные термины и веса IDF для аудита |
+| `LR6_private/exclusions.csv` | Причины отбора и ссылка на сохранённую запись для повторов |
+| `LR6_private/review_packet.csv` | 20 пар с описаниями и пустыми полями для независимой проверки |
 | `results/manifest.json` | Контроль источника, объёмы и попарные пересечения |
 | `results/annotations_final.csv` | Черновой набор меток validation для пилота с явной отметкой `NA` |
 
