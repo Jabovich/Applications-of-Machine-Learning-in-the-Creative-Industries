@@ -1,0 +1,427 @@
+[
+  {
+    "query_id": "Q01",
+    "reference_query_id": "Q01",
+    "segment": "lr6",
+    "query": "Найти случаи недостаточного освещения рабочего места при выполнении производственной операции",
+    "pool_size": 5,
+    "pool_relevant": 3,
+    "ndcg_at_k": 0.688482449852666,
+    "recall_at_k": 0.6666666666666666,
+    "query_known_features": 12,
+    "unknown_tokens": [
+      "недостаточного"
+    ],
+    "pool_judgments": {
+      "K07659": 3,
+      "K05788": 3,
+      "K10824": 2,
+      "K07763": 1,
+      "K05799": 0
+    },
+    "pool_hits": [
+      {
+        "document_id": "K05788",
+        "cosine": 0.10483901264520236,
+        "grade": 3,
+        "label_status": "relevant"
+      },
+      {
+        "document_id": "K10824",
+        "cosine": 0.08355643606618714,
+        "grade": 2,
+        "label_status": "relevant"
+      }
+    ],
+    "catalog_hits": [
+      {
+        "document_id": "K03357",
+        "cosine": 0.17614354142160132,
+        "grade": null,
+        "label_status": "unjudged"
+      },
+      {
+        "document_id": "K11672",
+        "cosine": 0.15651735894176777,
+        "grade": null,
+        "label_status": "unjudged"
+      },
+      {
+        "document_id": "K08014",
+        "cosine": 0.15184019830929152,
+        "grade": null,
+        "label_status": "unjudged"
+      }
+    ],
+    "effective_query": "найти случаи недостаточного освещения рабочего места при выполнении производственной операции",
+    "applied_rules": []
+  },
+  {
+    "query_id": "Q02",
+    "reference_query_id": "Q02",
+    "segment": "lr6",
+    "query": "Найти случаи сокращения пути от места хранения деталей до рабочего места",
+    "pool_size": 4,
+    "pool_relevant": 3,
+    "ndcg_at_k": 0.8617599676775869,
+    "recall_at_k": 0.6666666666666666,
+    "query_known_features": 15,
+    "unknown_tokens": [],
+    "pool_judgments": {
+      "K13190": 3,
+      "K02240": 3,
+      "K01995": 2,
+      "K12394": 1,
+      "K12187": null
+    },
+    "pool_hits": [
+      {
+        "document_id": "K02240",
+        "cosine": 0.08561191344376118,
+        "grade": 3,
+        "label_status": "relevant"
+      },
+      {
+        "document_id": "K12394",
+        "cosine": 0.07122513239956403,
+        "grade": 1,
+        "label_status": "below_relevance_threshold"
+      },
+      {
+        "document_id": "K13190",
+        "cosine": 0.029571966001615234,
+        "grade": 3,
+        "label_status": "relevant"
+      }
+    ],
+    "catalog_hits": [
+      {
+        "document_id": "K03744",
+        "cosine": 0.21449394282570314,
+        "grade": null,
+        "label_status": "unjudged"
+      },
+      {
+        "document_id": "K08014",
+        "cosine": 0.1825784466878248,
+        "grade": null,
+        "label_status": "unjudged"
+      },
+      {
+        "document_id": "K03357",
+        "cosine": 0.17972307759109535,
+        "grade": null,
+        "label_status": "unjudged"
+      }
+    ],
+    "effective_query": "найти случаи сокращения пути от места хранения деталей до рабочего места",
+    "applied_rules": []
+  },
+  {
+    "query_id": "Q03",
+    "reference_query_id": "Q03",
+    "segment": "lr6",
+    "query": "Найти случаи применения или восстановления защитных экранов и штор при сварке",
+    "pool_size": 5,
+    "pool_relevant": 3,
+    "ndcg_at_k": 0.34937009329118995,
+    "recall_at_k": 0.3333333333333333,
+    "query_known_features": 11,
+    "unknown_tokens": [
+      "экранов"
+    ],
+    "pool_judgments": {
+      "K12561": 3,
+      "K00244": 2,
+      "K01345": 2,
+      "K08681": 1,
+      "K03896": 1
+    },
+    "pool_hits": [
+      {
+        "document_id": "K00244",
+        "cosine": 0.17825844308471078,
+        "grade": 2,
+        "label_status": "relevant"
+      },
+      {
+        "document_id": "K03896",
+        "cosine": 0.05864788939904869,
+        "grade": 1,
+        "label_status": "below_relevance_threshold"
+      }
+    ],
+    "catalog_hits": [
+      {
+        "document_id": "K00244",
+        "cosine": 0.17825844308471078,
+        "grade": 2,
+        "label_status": "relevant"
+      },
+      {
+        "document_id": "K08365",
+        "cosine": 0.1507866218024574,
+        "grade": null,
+        "label_status": "unjudged"
+      },
+      {
+        "document_id": "K04154",
+        "cosine": 0.12410385102465918,
+        "grade": null,
+        "label_status": "unjudged"
+      }
+    ],
+    "effective_query": "найти случаи применения или восстановления защитных экранов и штор при сварке",
+    "applied_rules": []
+  },
+  {
+    "query_id": "Q04",
+    "reference_query_id": "Q04",
+    "segment": "lr6",
+    "query": "Найти случаи позиционирования детали при сварке с помощью шаблона или оснастки для сокращения времени установки",
+    "pool_size": 5,
+    "pool_relevant": 4,
+    "ndcg_at_k": 0.9594535145926796,
+    "recall_at_k": 0.75,
+    "query_known_features": 21,
+    "unknown_tokens": [],
+    "pool_judgments": {
+      "K03571": 3,
+      "K02376": 3,
+      "K12381": 2,
+      "K02840": 2,
+      "K02580": 1
+    },
+    "pool_hits": [
+      {
+        "document_id": "K03571",
+        "cosine": 0.13567420695725185,
+        "grade": 3,
+        "label_status": "relevant"
+      },
+      {
+        "document_id": "K12381",
+        "cosine": 0.13270143005456997,
+        "grade": 2,
+        "label_status": "relevant"
+      },
+      {
+        "document_id": "K02376",
+        "cosine": 0.07936371078861337,
+        "grade": 3,
+        "label_status": "relevant"
+      }
+    ],
+    "catalog_hits": [
+      {
+        "document_id": "K05974",
+        "cosine": 0.17291422202385173,
+        "grade": null,
+        "label_status": "unjudged"
+      },
+      {
+        "document_id": "K00077",
+        "cosine": 0.13717309417779408,
+        "grade": null,
+        "label_status": "unjudged"
+      },
+      {
+        "document_id": "K03571",
+        "cosine": 0.13567420695725185,
+        "grade": 3,
+        "label_status": "relevant"
+      }
+    ],
+    "effective_query": "найти случаи позиционирования детали при сварке с помощью шаблона или оснастки для сокращения времени установки",
+    "applied_rules": []
+  },
+  {
+    "query_id": "S01",
+    "reference_query_id": "Q01",
+    "segment": "paraphrase",
+    "query": "Темно у станка и детали плохо видны во время обработки",
+    "pool_size": 5,
+    "pool_relevant": 3,
+    "ndcg_at_k": 0.04884677345754634,
+    "recall_at_k": 0.0,
+    "query_known_features": 13,
+    "unknown_tokens": [],
+    "pool_judgments": {
+      "K07659": 3,
+      "K05788": 3,
+      "K10824": 2,
+      "K07763": 1,
+      "K05799": 0
+    },
+    "pool_hits": [
+      {
+        "document_id": "K05799",
+        "cosine": 0.034563875757151356,
+        "grade": 0,
+        "label_status": "below_relevance_threshold"
+      },
+      {
+        "document_id": "K07763",
+        "cosine": 0.02091284890017325,
+        "grade": 1,
+        "label_status": "below_relevance_threshold"
+      }
+    ],
+    "catalog_hits": [
+      {
+        "document_id": "K04622",
+        "cosine": 0.3142156964887212,
+        "grade": null,
+        "label_status": "unjudged"
+      },
+      {
+        "document_id": "K04907",
+        "cosine": 0.3142156964887212,
+        "grade": null,
+        "label_status": "unjudged"
+      },
+      {
+        "document_id": "K00338",
+        "cosine": 0.2979256667064942,
+        "grade": null,
+        "label_status": "unjudged"
+      }
+    ],
+    "effective_query": "темно у станка и детали плохо видны во время обработки",
+    "applied_rules": []
+  },
+  {
+    "query_id": "S02",
+    "reference_query_id": "Q02",
+    "segment": "paraphrase",
+    "query": "Комплектующие должны быть под рукой чтобы оператор меньше ходил",
+    "pool_size": 4,
+    "pool_relevant": 3,
+    "ndcg_at_k": 0.0,
+    "recall_at_k": 0.0,
+    "query_known_features": 10,
+    "unknown_tokens": [
+      "ходил"
+    ],
+    "pool_judgments": {
+      "K13190": 3,
+      "K02240": 3,
+      "K01995": 2,
+      "K12394": 1,
+      "K12187": null
+    },
+    "pool_hits": [],
+    "catalog_hits": [
+      {
+        "document_id": "K13286",
+        "cosine": 0.092675139964254,
+        "grade": null,
+        "label_status": "unjudged"
+      },
+      {
+        "document_id": "K01839",
+        "cosine": 0.0696512202410578,
+        "grade": null,
+        "label_status": "unjudged"
+      },
+      {
+        "document_id": "K07590",
+        "cosine": 0.06842545090912182,
+        "grade": null,
+        "label_status": "unjudged"
+      }
+    ],
+    "effective_query": "комплектующие должны быть под рукой чтобы оператор меньше ходил",
+    "applied_rules": []
+  },
+  {
+    "query_id": "S03",
+    "reference_query_id": "Q03",
+    "segment": "paraphrase",
+    "query": "Отделить сварочный пост занавесом от летящих искр",
+    "pool_size": 5,
+    "pool_relevant": 3,
+    "ndcg_at_k": 0.0,
+    "recall_at_k": 0.0,
+    "query_known_features": 4,
+    "unknown_tokens": [
+      "занавесом",
+      "искр",
+      "летящих"
+    ],
+    "pool_judgments": {
+      "K12561": 3,
+      "K00244": 2,
+      "K01345": 2,
+      "K08681": 1,
+      "K03896": 1
+    },
+    "pool_hits": [],
+    "catalog_hits": [
+      {
+        "document_id": "K03330",
+        "cosine": 0.06336405623500123,
+        "grade": null,
+        "label_status": "unjudged"
+      },
+      {
+        "document_id": "K03577",
+        "cosine": 0.05388131960216389,
+        "grade": null,
+        "label_status": "unjudged"
+      },
+      {
+        "document_id": "K06350",
+        "cosine": 0.052685317981334315,
+        "grade": null,
+        "label_status": "unjudged"
+      }
+    ],
+    "effective_query": "отделить сварочный пост занавесом от летящих искр",
+    "applied_rules": []
+  },
+  {
+    "query_id": "S04",
+    "reference_query_id": "Q04",
+    "segment": "paraphrase",
+    "query": "Быстрее фиксировать заготовку перед выполнением шва",
+    "pool_size": 5,
+    "pool_relevant": 4,
+    "ndcg_at_k": 0.0,
+    "recall_at_k": 0.0,
+    "query_known_features": 5,
+    "unknown_tokens": [
+      "быстрее"
+    ],
+    "pool_judgments": {
+      "K03571": 3,
+      "K02376": 3,
+      "K12381": 2,
+      "K02840": 2,
+      "K02580": 1
+    },
+    "pool_hits": [],
+    "catalog_hits": [
+      {
+        "document_id": "K05995",
+        "cosine": 0.12045571095812022,
+        "grade": null,
+        "label_status": "unjudged"
+      },
+      {
+        "document_id": "K05130",
+        "cosine": 0.11227116704233457,
+        "grade": null,
+        "label_status": "unjudged"
+      },
+      {
+        "document_id": "K13112",
+        "cosine": 0.07825551149567644,
+        "grade": null,
+        "label_status": "unjudged"
+      }
+    ],
+    "effective_query": "быстрее фиксировать заготовку перед выполнением шва",
+    "applied_rules": []
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "run_id": "E01",
+  "frozen_at": "2026-11-29T22:48:18+09:00",
+  "data_version": "1.2",
+  "selection_split": "validation",
+  "test_policy": "not evaluated; no independently judged queries",
+  "top_k": 3,
+  "relevant_min_grade": 2,
+  "seed": null,
+  "lexicon_version": "1.0",
+  "lexicon_sha256": "d3197f7c4ca2d9918b68bc45cff37d000a70fea75ec885b35cb8d77aab5b6e89",
+  "plan_sha256": "3012ff53bb344a162b46805489df9fdc71b01dc33f11d8baa372763327577268",
+  "lr7_sha256": {
+    "baseline.py": "29ccbe5812ca92732acc38d7238cb1493f78850835914fe877ed730bdc48b07e",
+    "settings.json": "939160e4440aaf423534e491e860dd77ff37f84458fb3efbe38b7df6ce92c8b0",
+    "paraphrases.csv": "517771ff80aa5b6748d6df95eb5185c2e617a4e37c6172860dd502d0419243fd",
+    "results/validation_baseline_detail.json": "74321cf6a02d4be6bafa703c7fc549becb1779c0ec31197fcc9b375c37ca67b2"
+  },
+  "idf_sha256": "f07e9240ddbc3163bcf354c964fd08de20706eb1a4bc1b9d8ea912b2c0fcea93",
+  "thresholds": {
+    "paraphrase_ndcg_delta_min": 0.1,
+    "original_ndcg_delta_min": 0.0,
+    "recall_delta_min_each_segment": 0.0,
+    "catalog_violations_max": 0
+  },
+  "packaging_provenance": {
+    "original_e01_config_sha256": "c5689a38f67afb449ec4dd2656ede13f8805a52e0aa40043a711aab46ca61ef6",
+    "original_e01_plan_sha256": "905321bd9ca8488e931b895f80b5172c2600f3e4e0cf726848cc482ffe28f8e5"
+  }
+}

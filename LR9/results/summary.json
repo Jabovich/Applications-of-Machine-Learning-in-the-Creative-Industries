@@ -1,0 +1,114 @@
+{
+  "run_id": "E01",
+  "partition": "validation",
+  "top_k": 3,
+  "allowed_documents": 1009,
+  "lexicon_sha256": "d3197f7c4ca2d9918b68bc45cff37d000a70fea75ec885b35cb8d77aab5b6e89",
+  "idf_sha256": "f07e9240ddbc3163bcf354c964fd08de20706eb1a4bc1b9d8ea912b2c0fcea93",
+  "config_sha256": "760522b8e4d19afa944f9df0dd27481f6daaa2f931fe07b2ce154ecef5ec016f",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "scikit_learn": "1.8.0",
+    "platform": "Linux"
+  },
+  "modes": {
+    "baseline": {
+      "all": {
+        "queries": 8,
+        "mean_ndcg_at_3": 0.3634890998589586,
+        "mean_recall_at_3": 0.3020833333333333,
+        "empty_judged_results": 3,
+        "no_relevant_judged_results": 4,
+        "below_threshold_judged_hits": 4,
+        "catalog_hits": 24,
+        "catalog_numerically_judged": 2,
+        "catalog_scope_violations": 0
+      },
+      "lr6": {
+        "queries": 4,
+        "mean_ndcg_at_3": 0.7147665063535307,
+        "mean_recall_at_3": 0.6041666666666666,
+        "empty_judged_results": 0,
+        "no_relevant_judged_results": 0,
+        "below_threshold_judged_hits": 2,
+        "catalog_hits": 12,
+        "catalog_numerically_judged": 2,
+        "catalog_scope_violations": 0
+      },
+      "paraphrase": {
+        "queries": 4,
+        "mean_ndcg_at_3": 0.012211693364386584,
+        "mean_recall_at_3": 0.0,
+        "empty_judged_results": 3,
+        "no_relevant_judged_results": 4,
+        "below_threshold_judged_hits": 2,
+        "catalog_hits": 12,
+        "catalog_numerically_judged": 0,
+        "catalog_scope_violations": 0
+      }
+    },
+    "candidate": {
+      "all": {
+        "queries": 8,
+        "mean_ndcg_at_3": 0.590756173763934,
+        "mean_recall_at_3": 0.4270833333333333,
+        "empty_judged_results": 1,
+        "no_relevant_judged_results": 1,
+        "below_threshold_judged_hits": 5,
+        "catalog_hits": 24,
+        "catalog_numerically_judged": 4,
+        "catalog_scope_violations": 0
+      },
+      "lr6": {
+        "queries": 4,
+        "mean_ndcg_at_3": 0.7147665063535307,
+        "mean_recall_at_3": 0.6041666666666666,
+        "empty_judged_results": 0,
+        "no_relevant_judged_results": 0,
+        "below_threshold_judged_hits": 2,
+        "catalog_hits": 12,
+        "catalog_numerically_judged": 2,
+        "catalog_scope_violations": 0
+      },
+      "paraphrase": {
+        "queries": 4,
+        "mean_ndcg_at_3": 0.4667458411743374,
+        "mean_recall_at_3": 0.25,
+        "empty_judged_results": 1,
+        "no_relevant_judged_results": 1,
+        "below_threshold_judged_hits": 3,
+        "catalog_hits": 12,
+        "catalog_numerically_judged": 2,
+        "catalog_scope_violations": 0
+      }
+    }
+  },
+  "delta": {
+    "all": {
+      "ndcg_at_3": 0.22726707390497536,
+      "recall_at_3": 0.125
+    },
+    "lr6": {
+      "ndcg_at_3": 0.0,
+      "recall_at_3": 0.0
+    },
+    "paraphrase": {
+      "ndcg_at_3": 0.4545341478099508,
+      "recall_at_3": 0.25
+    }
+  },
+  "checks": {
+    "paraphrase_ndcg_improvement": true,
+    "original_ndcg_preserved": true,
+    "recall_preserved_in_both_segments": true,
+    "catalog_scope_respected": true
+  },
+  "h1_supported": true,
+  "changed_judged_ranking": [
+    "S01",
+    "S02",
+    "S03"
+  ]
+}
