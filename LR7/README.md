@@ -12,28 +12,28 @@
 
 ## Запуск
 
-Нужны Python 3.12, материалы ЛР 6 и разрешённый доступ к снимку реестра. Распакуйте комплект рядом с папкой `Kaizen_LR6/`. Команды ниже выполняются из общего корня. Установите зависимости:
+Нужны Python 3.12, материалы ЛР 6 и разрешённый доступ к снимку реестра. Распакуйте комплект рядом с папкой `LR6/`. Команды ниже выполняются из общего корня. Установите зависимости:
 
 ```bash
-python -m pip install -r Kaizen_LR6/requirements.txt
+python -m pip install -r LR6/requirements.txt
 ```
 
-Если `Kaizen_LR6_private/` с подготовленным корпусом уже есть, перейдите к запуску baseline. Если корпуса ещё нет, укажите локальный путь к согласованному CSV и соберите его:
+Если `LR6_private/` с подготовленным корпусом уже есть, перейдите к запуску baseline. Если корпуса ещё нет, укажите локальный путь к согласованному CSV и соберите его:
 
 ```bash
 export KAIZEN_CSV='/путь/к/КП реестр(4).csv'
-python Kaizen_LR6/prepare.py --source "$KAIZEN_CSV" --out Kaizen_LR6_private \
+python LR6/prepare.py --source "$KAIZEN_CSV" --out LR6_private \
   --expected-sha256 178ea3c109d69fbb882a57b0e6add38bc485e9660e8bffc4999b167e44c36a03
 ```
 
 Запуск оценки и пробный поиск:
 
 ```bash
-python Kaizen_LR7_submission/baseline.py evaluate
-python Kaizen_LR7_submission/baseline.py search --query 'не хватает освещения на рабочем месте'
+python LR7_submission/baseline.py evaluate
+python LR7_submission/baseline.py search --query 'не хватает освещения на рабочем месте'
 ```
 
-Команды создают таблицу и JSON с деталями оценки в папке `Kaizen_LR7_submission/results/` и выводят результаты пробного поиска в терминал. Для других путей передайте `--lr6` и `--corpus` перед подкомандой. Для отдельной папки результатов используйте `evaluate --out ПУТЬ`. Корпоративный реестр и описания хранятся локально.
+Команды создают таблицу и JSON с деталями оценки в папке `LR7_submission/results/` и выводят результаты пробного поиска в терминал. Для других путей передайте `--lr6` и `--corpus` перед подкомандой. Для отдельной папки результатов используйте `evaluate --out ПУТЬ`. Корпоративный реестр и описания хранятся локально.
 
 ## Что измерено
 
