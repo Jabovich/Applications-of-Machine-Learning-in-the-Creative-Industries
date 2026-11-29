@@ -216,8 +216,8 @@ def save_results(output, results, settings, settings_digest, lr6, catalog_size):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--corpus", type=Path, default=HERE.parent / "Kaizen_LR6_private")
-    parser.add_argument("--lr6", type=Path, default=HERE.parent / "Kaizen_LR6")
+    parser.add_argument("--corpus", type=Path, default=HERE.parent / "LR6_private")
+    parser.add_argument("--lr6", type=Path, default=HERE.parent / "LR6")
     commands = parser.add_subparsers(dest="command", required=True)
     evaluation = commands.add_parser("evaluate")
     evaluation.add_argument("--out", type=Path, default=HERE / "results")
