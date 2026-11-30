@@ -1,0 +1,13 @@
+{
+  "model_version": "tfidf-1.0",
+  "catalog_version": "demo-1.0",
+  "lexicon_version": "1.0",
+  "top_k": 3,
+  "max_query_chars": 300,
+  "max_request_bytes": 4096,
+  "catalog": "data/catalog.json",
+  "access_policy": "data/access.json",
+  "lexicon": "data/lexicon.json",
+  "journal": "runtime/search.jsonl",
+  "tfidf": {"min_df": 2, "ngram_range": [1, 2]}
+}

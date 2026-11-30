@@ -1,0 +1,549 @@
+[
+  {
+    "case": "normal",
+    "stdin_utf8": "{\"query\": \"недостаточное освещение\"}",
+    "fixture": null,
+    "expected": {
+      "exit_code": 0,
+      "status": "ok",
+      "error": null,
+      "first_result": "D05",
+      "fallback": false
+    },
+    "actual": {
+      "exit_code": 0,
+      "response": {
+        "status": "ok",
+        "mode": "lexicon",
+        "versions": {
+          "model": "tfidf-1.0",
+          "catalog": "demo-1.0",
+          "lexicon": "1.0",
+          "idf_sha256": "57bca3d213a51abcc5224cc24632cb761e0737e7c6a34394d4e30954a4468ef5"
+        },
+        "score_semantics": "cosine_similarity",
+        "fallback": false,
+        "fallback_reason": null,
+        "human_decision_required": true,
+        "results": [
+          {
+            "document_id": "D05",
+            "score": 1.0,
+            "source_ref": "data/sources.md#d05"
+          },
+          {
+            "document_id": "D01",
+            "score": 0.6546536707079773,
+            "source_ref": "data/sources.md#d01"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "case": "synonym",
+    "stdin_utf8": "{\"query\": \"защитить сварочный участок занавесом\"}",
+    "fixture": null,
+    "expected": {
+      "exit_code": 0,
+      "status": "ok",
+      "error": null,
+      "first_result": "D03",
+      "fallback": false
+    },
+    "actual": {
+      "exit_code": 0,
+      "response": {
+        "status": "ok",
+        "mode": "lexicon",
+        "versions": {
+          "model": "tfidf-1.0",
+          "catalog": "demo-1.0",
+          "lexicon": "1.0",
+          "idf_sha256": "57bca3d213a51abcc5224cc24632cb761e0737e7c6a34394d4e30954a4468ef5"
+        },
+        "score_semantics": "cosine_similarity",
+        "fallback": false,
+        "fallback_reason": null,
+        "human_decision_required": true,
+        "results": [
+          {
+            "document_id": "D03",
+            "score": 0.8660254037844388,
+            "source_ref": "data/sources.md#d03"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "case": "unknown_language",
+    "stdin_utf8": "{\"query\": \"minimalist abstract poster\"}",
+    "fixture": null,
+    "expected": {
+      "exit_code": 0,
+      "status": "no_matches",
+      "error": null,
+      "first_result": null,
+      "fallback": false
+    },
+    "actual": {
+      "exit_code": 0,
+      "response": {
+        "status": "no_matches",
+        "mode": "lexicon",
+        "versions": {
+          "model": "tfidf-1.0",
+          "catalog": "demo-1.0",
+          "lexicon": "1.0",
+          "idf_sha256": "57bca3d213a51abcc5224cc24632cb761e0737e7c6a34394d4e30954a4468ef5"
+        },
+        "score_semantics": "cosine_similarity",
+        "fallback": false,
+        "fallback_reason": null,
+        "human_decision_required": true,
+        "results": []
+      }
+    }
+  },
+  {
+    "case": "empty",
+    "stdin_utf8": "{\"query\": \"  \"}",
+    "fixture": null,
+    "expected": {
+      "exit_code": 2,
+      "status": "invalid_query",
+      "error": "empty_query",
+      "first_result": null,
+      "fallback": false
+    },
+    "actual": {
+      "exit_code": 2,
+      "response": {
+        "status": "invalid_query",
+        "error": "empty_query",
+        "mode": null,
+        "versions": {
+          "model": "tfidf-1.0",
+          "catalog": "demo-1.0",
+          "lexicon": null,
+          "idf_sha256": null
+        },
+        "score_semantics": "cosine_similarity",
+        "fallback": false,
+        "fallback_reason": null,
+        "human_decision_required": false,
+        "results": []
+      }
+    }
+  },
+  {
+    "case": "max_length",
+    "stdin_utf8": "{\"query\": \"аааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааа\"}",
+    "fixture": null,
+    "expected": {
+      "exit_code": 0,
+      "status": "no_matches",
+      "error": null,
+      "first_result": null,
+      "fallback": false
+    },
+    "actual": {
+      "exit_code": 0,
+      "response": {
+        "status": "no_matches",
+        "mode": "lexicon",
+        "versions": {
+          "model": "tfidf-1.0",
+          "catalog": "demo-1.0",
+          "lexicon": "1.0",
+          "idf_sha256": "57bca3d213a51abcc5224cc24632cb761e0737e7c6a34394d4e30954a4468ef5"
+        },
+        "score_semantics": "cosine_similarity",
+        "fallback": false,
+        "fallback_reason": null,
+        "human_decision_required": true,
+        "results": []
+      }
+    }
+  },
+  {
+    "case": "long",
+    "stdin_utf8": "{\"query\": \"ааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааа\"}",
+    "fixture": null,
+    "expected": {
+      "exit_code": 2,
+      "status": "invalid_query",
+      "error": "query_too_long",
+      "first_result": null,
+      "fallback": false
+    },
+    "actual": {
+      "exit_code": 2,
+      "response": {
+        "status": "invalid_query",
+        "error": "query_too_long",
+        "mode": null,
+        "versions": {
+          "model": "tfidf-1.0",
+          "catalog": "demo-1.0",
+          "lexicon": null,
+          "idf_sha256": null
+        },
+        "score_semantics": "cosine_similarity",
+        "fallback": false,
+        "fallback_reason": null,
+        "human_decision_required": false,
+        "results": []
+      }
+    }
+  },
+  {
+    "case": "bad_type",
+    "stdin_utf8": "{\"query\": 42}",
+    "fixture": null,
+    "expected": {
+      "exit_code": 2,
+      "status": "invalid_query",
+      "error": "query_must_be_string",
+      "first_result": null,
+      "fallback": false
+    },
+    "actual": {
+      "exit_code": 2,
+      "response": {
+        "status": "invalid_query",
+        "error": "query_must_be_string",
+        "mode": null,
+        "versions": {
+          "model": "tfidf-1.0",
+          "catalog": "demo-1.0",
+          "lexicon": null,
+          "idf_sha256": null
+        },
+        "score_semantics": "cosine_similarity",
+        "fallback": false,
+        "fallback_reason": null,
+        "human_decision_required": false,
+        "results": []
+      }
+    }
+  },
+  {
+    "case": "not_object",
+    "stdin_utf8": "[]",
+    "fixture": null,
+    "expected": {
+      "exit_code": 2,
+      "status": "invalid_query",
+      "error": "object_required",
+      "first_result": null,
+      "fallback": false
+    },
+    "actual": {
+      "exit_code": 2,
+      "response": {
+        "status": "invalid_query",
+        "error": "object_required",
+        "mode": null,
+        "versions": {
+          "model": "tfidf-1.0",
+          "catalog": "demo-1.0",
+          "lexicon": null,
+          "idf_sha256": null
+        },
+        "score_semantics": "cosine_similarity",
+        "fallback": false,
+        "fallback_reason": null,
+        "human_decision_required": false,
+        "results": []
+      }
+    }
+  },
+  {
+    "case": "bad_json",
+    "stdin_utf8": "{\"query\":",
+    "fixture": null,
+    "expected": {
+      "exit_code": 2,
+      "status": "invalid_query",
+      "error": "invalid_json",
+      "first_result": null,
+      "fallback": false
+    },
+    "actual": {
+      "exit_code": 2,
+      "response": {
+        "status": "invalid_query",
+        "error": "invalid_json",
+        "mode": null,
+        "versions": {
+          "model": "tfidf-1.0",
+          "catalog": "demo-1.0",
+          "lexicon": null,
+          "idf_sha256": null
+        },
+        "score_semantics": "cosine_similarity",
+        "fallback": false,
+        "fallback_reason": null,
+        "human_decision_required": false,
+        "results": []
+      }
+    }
+  },
+  {
+    "case": "oversize",
+    "stdin_utf8": "                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ",
+    "fixture": null,
+    "expected": {
+      "exit_code": 2,
+      "status": "invalid_query",
+      "error": "request_too_large",
+      "first_result": null,
+      "fallback": false
+    },
+    "actual": {
+      "exit_code": 2,
+      "response": {
+        "status": "invalid_query",
+        "error": "request_too_large",
+        "mode": null,
+        "versions": {
+          "model": "tfidf-1.0",
+          "catalog": "demo-1.0",
+          "lexicon": null,
+          "idf_sha256": null
+        },
+        "score_semantics": "cosine_similarity",
+        "fallback": false,
+        "fallback_reason": null,
+        "human_decision_required": false,
+        "results": []
+      }
+    }
+  },
+  {
+    "case": "restricted",
+    "stdin_utf8": "{\"query\": \"закрытыймакет\"}",
+    "fixture": null,
+    "expected": {
+      "exit_code": 0,
+      "status": "no_matches",
+      "error": null,
+      "first_result": null,
+      "fallback": false
+    },
+    "actual": {
+      "exit_code": 0,
+      "response": {
+        "status": "no_matches",
+        "mode": "lexicon",
+        "versions": {
+          "model": "tfidf-1.0",
+          "catalog": "demo-1.0",
+          "lexicon": "1.0",
+          "idf_sha256": "57bca3d213a51abcc5224cc24632cb761e0737e7c6a34394d4e30954a4468ef5"
+        },
+        "score_semantics": "cosine_similarity",
+        "fallback": false,
+        "fallback_reason": null,
+        "human_decision_required": true,
+        "results": []
+      }
+    }
+  },
+  {
+    "case": "fallback",
+    "stdin_utf8": "{\"query\": \"недостаточное освещение\"}",
+    "fixture": "missing_lexicon",
+    "expected": {
+      "exit_code": 0,
+      "status": "fallback",
+      "error": null,
+      "first_result": "D05",
+      "fallback": true
+    },
+    "actual": {
+      "exit_code": 0,
+      "response": {
+        "status": "fallback",
+        "mode": "baseline",
+        "versions": {
+          "model": "tfidf-1.0",
+          "catalog": "demo-1.0",
+          "lexicon": null,
+          "idf_sha256": "57bca3d213a51abcc5224cc24632cb761e0737e7c6a34394d4e30954a4468ef5"
+        },
+        "score_semantics": "cosine_similarity",
+        "fallback": true,
+        "fallback_reason": "lexicon_unavailable",
+        "human_decision_required": true,
+        "results": [
+          {
+            "document_id": "D05",
+            "score": 1.0,
+            "source_ref": "data/sources.md#d05"
+          },
+          {
+            "document_id": "D01",
+            "score": 0.6546536707079773,
+            "source_ref": "data/sources.md#d01"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "case": "fallback_no_matches",
+    "stdin_utf8": "{\"query\": \"защитить сварочный участок занавесом\"}",
+    "fixture": "malformed_lexicon",
+    "expected": {
+      "exit_code": 0,
+      "status": "no_matches",
+      "error": null,
+      "first_result": null,
+      "fallback": true
+    },
+    "actual": {
+      "exit_code": 0,
+      "response": {
+        "status": "no_matches",
+        "mode": "baseline",
+        "versions": {
+          "model": "tfidf-1.0",
+          "catalog": "demo-1.0",
+          "lexicon": null,
+          "idf_sha256": "57bca3d213a51abcc5224cc24632cb761e0737e7c6a34394d4e30954a4468ef5"
+        },
+        "score_semantics": "cosine_similarity",
+        "fallback": true,
+        "fallback_reason": "lexicon_unavailable",
+        "human_decision_required": true,
+        "results": []
+      }
+    }
+  },
+  {
+    "case": "fallback_restricted",
+    "stdin_utf8": "{\"query\": \"закрытыймакет\"}",
+    "fixture": "missing_lexicon",
+    "expected": {
+      "exit_code": 0,
+      "status": "no_matches",
+      "error": null,
+      "first_result": null,
+      "fallback": true
+    },
+    "actual": {
+      "exit_code": 0,
+      "response": {
+        "status": "no_matches",
+        "mode": "baseline",
+        "versions": {
+          "model": "tfidf-1.0",
+          "catalog": "demo-1.0",
+          "lexicon": null,
+          "idf_sha256": "57bca3d213a51abcc5224cc24632cb761e0737e7c6a34394d4e30954a4468ef5"
+        },
+        "score_semantics": "cosine_similarity",
+        "fallback": true,
+        "fallback_reason": "lexicon_unavailable",
+        "human_decision_required": true,
+        "results": []
+      }
+    }
+  },
+  {
+    "case": "denied",
+    "stdin_utf8": "{\"query\": \"недостаточное освещение\"}",
+    "fixture": "denied",
+    "expected": {
+      "exit_code": 3,
+      "status": "access_denied",
+      "error": "catalog_access_denied",
+      "first_result": null,
+      "fallback": false
+    },
+    "actual": {
+      "exit_code": 3,
+      "response": {
+        "status": "access_denied",
+        "error": "catalog_access_denied",
+        "mode": null,
+        "versions": {
+          "model": "tfidf-1.0",
+          "catalog": "demo-1.0",
+          "lexicon": null,
+          "idf_sha256": null
+        },
+        "score_semantics": "cosine_similarity",
+        "fallback": false,
+        "fallback_reason": null,
+        "human_decision_required": false,
+        "results": []
+      }
+    }
+  },
+  {
+    "case": "policy_unavailable",
+    "stdin_utf8": "{\"query\": \"недостаточное освещение\"}",
+    "fixture": "missing_access",
+    "expected": {
+      "exit_code": 4,
+      "status": "unavailable",
+      "error": "access_policy_unavailable",
+      "first_result": null,
+      "fallback": false
+    },
+    "actual": {
+      "exit_code": 4,
+      "response": {
+        "status": "unavailable",
+        "error": "access_policy_unavailable",
+        "mode": null,
+        "versions": {
+          "model": "tfidf-1.0",
+          "catalog": "demo-1.0",
+          "lexicon": null,
+          "idf_sha256": null
+        },
+        "score_semantics": "cosine_similarity",
+        "fallback": false,
+        "fallback_reason": null,
+        "human_decision_required": false,
+        "results": []
+      }
+    }
+  },
+  {
+    "case": "index_unavailable",
+    "stdin_utf8": "{\"query\": \"недостаточное освещение\"}",
+    "fixture": "missing_catalog",
+    "expected": {
+      "exit_code": 4,
+      "status": "unavailable",
+      "error": "catalog_or_index_unavailable",
+      "first_result": null,
+      "fallback": false
+    },
+    "actual": {
+      "exit_code": 4,
+      "response": {
+        "status": "unavailable",
+        "error": "catalog_or_index_unavailable",
+        "mode": null,
+        "versions": {
+          "model": "tfidf-1.0",
+          "catalog": "demo-1.0",
+          "lexicon": null,
+          "idf_sha256": null
+        },
+        "score_semantics": "cosine_similarity",
+        "fallback": false,
+        "fallback_reason": null,
+        "human_decision_required": false,
+        "results": []
+      }
+    }
+  }
+]

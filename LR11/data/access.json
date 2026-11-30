@@ -1,0 +1,12 @@
+{
+  "catalog_version": "demo-1.0",
+  "decision": "allowed",
+  "entries": {
+    "D01": "data/sources.md#d01",
+    "D02": "data/sources.md#d02",
+    "D03": "data/sources.md#d03",
+    "D04": "data/sources.md#d04",
+    "D05": "data/sources.md#d05",
+    "D06": "data/sources.md#d06"
+  }
+}
