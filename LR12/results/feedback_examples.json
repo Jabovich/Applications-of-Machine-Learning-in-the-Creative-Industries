@@ -1,0 +1,338 @@
+{
+  "trace": [
+    {
+      "command": "python search.py",
+      "input": {
+        "query": "недостаточное освещение"
+      },
+      "exit_code": 0,
+      "output": {
+        "status": "ok",
+        "mode": "lexicon",
+        "versions": {
+          "model": "tfidf-1.0",
+          "catalog": "demo-1.0",
+          "lexicon": "1.0",
+          "idf_sha256": "57bca3d213a51abcc5224cc24632cb761e0737e7c6a34394d4e30954a4468ef5"
+        },
+        "score_semantics": "cosine_similarity",
+        "fallback": false,
+        "fallback_reason": null,
+        "human_decision_required": true,
+        "results": [
+          {
+            "document_id": "D05",
+            "score": 1.0,
+            "source_ref": "data/sources.md#d05"
+          },
+          {
+            "document_id": "D01",
+            "score": 0.6546536707079773,
+            "source_ref": "data/sources.md#d01"
+          }
+        ]
+      }
+    },
+    {
+      "command": "python search.py",
+      "input": {
+        "query": "защитить сварочный участок занавесом"
+      },
+      "exit_code": 0,
+      "output": {
+        "status": "ok",
+        "mode": "lexicon",
+        "versions": {
+          "model": "tfidf-1.0",
+          "catalog": "demo-1.0",
+          "lexicon": "1.0",
+          "idf_sha256": "57bca3d213a51abcc5224cc24632cb761e0737e7c6a34394d4e30954a4468ef5"
+        },
+        "score_semantics": "cosine_similarity",
+        "fallback": false,
+        "fallback_reason": null,
+        "human_decision_required": true,
+        "results": [
+          {
+            "document_id": "D03",
+            "score": 0.8660254037844388,
+            "source_ref": "data/sources.md#d03"
+          }
+        ]
+      }
+    },
+    {
+      "command": "python feedback.py submit",
+      "input": {
+        "record_id": "D03",
+        "action": "correct",
+        "proposed_description": "Восстановить защитную штору, отделяющую место сварки.",
+        "reason": "В источнике указано восстановление шторы."
+      },
+      "exit_code": 0,
+      "output": {
+        "status": "pending_review",
+        "event": {
+          "event_id": 1,
+          "catalog_version": "demo-1.0",
+          "record_id": "D03",
+          "source_ref": "data/sources.md#d03",
+          "action": "correct",
+          "role": "author_demo",
+          "proposed_description": "Восстановить защитную штору, отделяющую место сварки.",
+          "reason": "В источнике указано восстановление шторы.",
+          "status": "pending_review",
+          "created_at": "2026-11-30T15:23:52+00:00",
+          "reviewer_role": null,
+          "review_reason": null,
+          "reviewed_at": null
+        },
+        "model_updated": false
+      }
+    },
+    {
+      "command": "python feedback.py submit",
+      "input": {
+        "record_id": "D05",
+        "action": "escalate",
+        "reason": "Проверить, относится ли описание источника к контролю покрытия."
+      },
+      "exit_code": 0,
+      "output": {
+        "status": "pending_review",
+        "event": {
+          "event_id": 2,
+          "catalog_version": "demo-1.0",
+          "record_id": "D05",
+          "source_ref": "data/sources.md#d05",
+          "action": "escalate",
+          "role": "author_demo",
+          "proposed_description": null,
+          "reason": "Проверить, относится ли описание источника к контролю покрытия.",
+          "status": "pending_review",
+          "created_at": "2026-11-30T15:23:54+00:00",
+          "reviewer_role": null,
+          "review_reason": null,
+          "reviewed_at": null
+        },
+        "model_updated": false
+      }
+    },
+    {
+      "command": "python feedback.py pending",
+      "input": null,
+      "exit_code": 0,
+      "output": {
+        "status": "ok",
+        "role": "reviewer_demo",
+        "events": [
+          {
+            "event_id": 1,
+            "catalog_version": "demo-1.0",
+            "record_id": "D03",
+            "source_ref": "data/sources.md#d03",
+            "action": "correct",
+            "role": "author_demo",
+            "proposed_description": "Восстановить защитную штору, отделяющую место сварки.",
+            "reason": "В источнике указано восстановление шторы.",
+            "status": "pending_review",
+            "created_at": "2026-11-30T15:23:52+00:00",
+            "reviewer_role": null,
+            "review_reason": null,
+            "reviewed_at": null
+          },
+          {
+            "event_id": 2,
+            "catalog_version": "demo-1.0",
+            "record_id": "D05",
+            "source_ref": "data/sources.md#d05",
+            "action": "escalate",
+            "role": "author_demo",
+            "proposed_description": null,
+            "reason": "Проверить, относится ли описание источника к контролю покрытия.",
+            "status": "pending_review",
+            "created_at": "2026-11-30T15:23:54+00:00",
+            "reviewer_role": null,
+            "review_reason": null,
+            "reviewed_at": null
+          }
+        ],
+        "model_updated": false
+      }
+    },
+    {
+      "command": "python feedback.py review",
+      "input": {
+        "event_id": 1,
+        "decision": "approve",
+        "reason": "Источник подтверждает, что требуется восстановление защитной шторы."
+      },
+      "exit_code": 0,
+      "output": {
+        "status": "approved",
+        "event": {
+          "event_id": 1,
+          "catalog_version": "demo-1.0",
+          "record_id": "D03",
+          "source_ref": "data/sources.md#d03",
+          "action": "correct",
+          "role": "author_demo",
+          "proposed_description": "Восстановить защитную штору, отделяющую место сварки.",
+          "reason": "В источнике указано восстановление шторы.",
+          "status": "approved",
+          "created_at": "2026-11-30T15:23:52+00:00",
+          "reviewer_role": "reviewer_demo",
+          "review_reason": "Источник подтверждает, что требуется восстановление защитной шторы.",
+          "reviewed_at": "2026-11-30T15:23:57+00:00"
+        },
+        "model_updated": false
+      }
+    },
+    {
+      "command": "python feedback.py review",
+      "input": {
+        "event_id": 2,
+        "decision": "reject",
+        "reason": "Источник уже описывает освещение при контроле покрытия, карточка соответствует."
+      },
+      "exit_code": 0,
+      "output": {
+        "status": "rejected",
+        "event": {
+          "event_id": 2,
+          "catalog_version": "demo-1.0",
+          "record_id": "D05",
+          "source_ref": "data/sources.md#d05",
+          "action": "escalate",
+          "role": "author_demo",
+          "proposed_description": null,
+          "reason": "Проверить, относится ли описание источника к контролю покрытия.",
+          "status": "rejected",
+          "created_at": "2026-11-30T15:23:54+00:00",
+          "reviewer_role": "reviewer_demo",
+          "review_reason": "Источник уже описывает освещение при контроле покрытия, карточка соответствует.",
+          "reviewed_at": "2026-11-30T15:23:58+00:00"
+        },
+        "model_updated": false
+      }
+    },
+    {
+      "command": "python feedback.py submit",
+      "input": {
+        "record_id": "D99",
+        "action": "select"
+      },
+      "exit_code": 3,
+      "output": {
+        "status": "access_denied",
+        "error": "record_unavailable",
+        "model_updated": false
+      }
+    },
+    {
+      "command": "python search.py",
+      "input": {
+        "query": "защитить сварочный участок занавесом"
+      },
+      "exit_code": 0,
+      "output": {
+        "status": "ok",
+        "mode": "lexicon",
+        "versions": {
+          "model": "tfidf-1.0",
+          "catalog": "demo-1.0",
+          "lexicon": "1.0",
+          "idf_sha256": "57bca3d213a51abcc5224cc24632cb761e0737e7c6a34394d4e30954a4468ef5"
+        },
+        "score_semantics": "cosine_similarity",
+        "fallback": false,
+        "fallback_reason": null,
+        "human_decision_required": true,
+        "results": [
+          {
+            "document_id": "D03",
+            "score": 0.8660254037844388,
+            "source_ref": "data/sources.md#d03"
+          }
+        ]
+      }
+    }
+  ],
+  "journal_after_submission": [
+    {
+      "event_id": 1,
+      "catalog_version": "demo-1.0",
+      "record_id": "D03",
+      "source_ref": "data/sources.md#d03",
+      "action": "correct",
+      "role": "author_demo",
+      "proposed_description": "Восстановить защитную штору, отделяющую место сварки.",
+      "reason": "В источнике указано восстановление шторы.",
+      "status": "pending_review",
+      "created_at": "2026-11-30T15:23:52+00:00",
+      "reviewer_role": null,
+      "review_reason": null,
+      "reviewed_at": null
+    },
+    {
+      "event_id": 2,
+      "catalog_version": "demo-1.0",
+      "record_id": "D05",
+      "source_ref": "data/sources.md#d05",
+      "action": "escalate",
+      "role": "author_demo",
+      "proposed_description": null,
+      "reason": "Проверить, относится ли описание источника к контролю покрытия.",
+      "status": "pending_review",
+      "created_at": "2026-11-30T15:23:54+00:00",
+      "reviewer_role": null,
+      "review_reason": null,
+      "reviewed_at": null
+    }
+  ],
+  "journal_after_review": [
+    {
+      "event_id": 1,
+      "catalog_version": "demo-1.0",
+      "record_id": "D03",
+      "source_ref": "data/sources.md#d03",
+      "action": "correct",
+      "role": "author_demo",
+      "proposed_description": "Восстановить защитную штору, отделяющую место сварки.",
+      "reason": "В источнике указано восстановление шторы.",
+      "status": "approved",
+      "created_at": "2026-11-30T15:23:52+00:00",
+      "reviewer_role": "reviewer_demo",
+      "review_reason": "Источник подтверждает, что требуется восстановление защитной шторы.",
+      "reviewed_at": "2026-11-30T15:23:57+00:00"
+    },
+    {
+      "event_id": 2,
+      "catalog_version": "demo-1.0",
+      "record_id": "D05",
+      "source_ref": "data/sources.md#d05",
+      "action": "escalate",
+      "role": "author_demo",
+      "proposed_description": null,
+      "reason": "Проверить, относится ли описание источника к контролю покрытия.",
+      "status": "rejected",
+      "created_at": "2026-11-30T15:23:54+00:00",
+      "reviewer_role": "reviewer_demo",
+      "review_reason": "Источник уже описывает освещение при контроле покрытия, карточка соответствует.",
+      "reviewed_at": "2026-11-30T15:23:58+00:00"
+    }
+  ],
+  "artefacts_before": {
+    "access.json": "87bf1092c1024f5b726e593400657bede6458c95864f443f296d9e4fc222a3d5",
+    "catalog.json": "ba8f26398a70f2f7805453b59543e870ed25104656683434cec94ac509fd00c2",
+    "lexicon.json": "d3197f7c4ca2d9918b68bc45cff37d000a70fea75ec885b35cb8d77aab5b6e89",
+    "sources.md": "5d397fa434c15758b13787c8a7f7cb648f19ace8e43f351a6c8c21e66298abd3"
+  },
+  "artefacts_after": {
+    "access.json": "87bf1092c1024f5b726e593400657bede6458c95864f443f296d9e4fc222a3d5",
+    "catalog.json": "ba8f26398a70f2f7805453b59543e870ed25104656683434cec94ac509fd00c2",
+    "lexicon.json": "d3197f7c4ca2d9918b68bc45cff37d000a70fea75ec885b35cb8d77aab5b6e89",
+    "sources.md": "5d397fa434c15758b13787c8a7f7cb648f19ace8e43f351a6c8c21e66298abd3"
+  },
+  "search_response_unchanged": true
+}
