@@ -1,0 +1,451 @@
+{
+  "case_count": 14,
+  "source_sha256": {
+    "alpha.py": "f7de5349933aecee0c2c52d3b05afe2815abbc0dd5d474735da8b6dba6d5cb3e",
+    "search.py": "c26876cbc474e8a9cc5257cff74233e21e5ea33af08dc10fcff6db292915c187",
+    "feedback.py": "0f291f5e1f4d05fd3dc29c1bdbdb444485463643303a489aba3f39c42b175d2a",
+    "config.json": "1b715521447b94863e118e7f22b8a2562efa577663c1d9f27aa9bc7544da8b47",
+    "data/access.json": "87bf1092c1024f5b726e593400657bede6458c95864f443f296d9e4fc222a3d5",
+    "data/catalog.json": "ba8f26398a70f2f7805453b59543e870ed25104656683434cec94ac509fd00c2",
+    "data/lexicon.json": "d3197f7c4ca2d9918b68bc45cff37d000a70fea75ec885b35cb8d77aab5b6e89",
+    "data/sources.md": "5d397fa434c15758b13787c8a7f7cb648f19ace8e43f351a6c8c21e66298abd3"
+  },
+  "source_artefacts_unchanged": true,
+  "vocabulary_checks": {
+    "negation_in_train_vocabulary": false,
+    "closed_term_in_train_vocabulary": true,
+    "new_terms_in_train_vocabulary": [],
+    "negation_vectors_equal": true
+  },
+  "search_log": {
+    "events_checked": 10,
+    "fields": [
+      "error",
+      "fallback_reason",
+      "mode",
+      "request_id",
+      "result_count",
+      "status",
+      "timestamp",
+      "versions"
+    ]
+  },
+  "feedback_events": 1,
+  "search_unchanged_after_approval": true,
+  "cases": [
+    {
+      "id": "F01",
+      "command": [
+        "python",
+        "alpha.py",
+        "search"
+      ],
+      "input": {
+        "query": "minimalist abstract poster"
+      },
+      "exit_code": 0,
+      "stderr": "Ожидание ответа поискового модуля…\n",
+      "response": {
+        "status": "no_matches",
+        "mode": "lexicon",
+        "versions": {
+          "model": "tfidf-1.0",
+          "catalog": "demo-1.0",
+          "lexicon": "1.0",
+          "idf_sha256": "57bca3d213a51abcc5224cc24632cb761e0737e7c6a34394d4e30954a4468ef5"
+        },
+        "score_semantics": "cosine_similarity",
+        "fallback": false,
+        "fallback_reason": null,
+        "human_decision_required": true,
+        "results": []
+      }
+    },
+    {
+      "id": "F02",
+      "command": [
+        "python",
+        "alpha.py",
+        "search"
+      ],
+      "input": {
+        "query": "ультразвуковая дефектоскопия"
+      },
+      "exit_code": 0,
+      "stderr": "Ожидание ответа поискового модуля…\n",
+      "response": {
+        "status": "no_matches",
+        "mode": "lexicon",
+        "versions": {
+          "model": "tfidf-1.0",
+          "catalog": "demo-1.0",
+          "lexicon": "1.0",
+          "idf_sha256": "57bca3d213a51abcc5224cc24632cb761e0737e7c6a34394d4e30954a4468ef5"
+        },
+        "score_semantics": "cosine_similarity",
+        "fallback": false,
+        "fallback_reason": null,
+        "human_decision_required": true,
+        "results": []
+      }
+    },
+    {
+      "id": "F03",
+      "command": [
+        "python",
+        "alpha.py",
+        "search"
+      ],
+      "input": {
+        "query": "защитить сварочный участок занавесом"
+      },
+      "exit_code": 0,
+      "stderr": "Ожидание ответа поискового модуля…\n",
+      "response": {
+        "status": "ok",
+        "mode": "lexicon",
+        "versions": {
+          "model": "tfidf-1.0",
+          "catalog": "demo-1.0",
+          "lexicon": "1.0",
+          "idf_sha256": "57bca3d213a51abcc5224cc24632cb761e0737e7c6a34394d4e30954a4468ef5"
+        },
+        "score_semantics": "cosine_similarity",
+        "fallback": false,
+        "fallback_reason": null,
+        "human_decision_required": true,
+        "results": [
+          {
+            "document_id": "D03",
+            "score": 0.8660254037844388,
+            "source_ref": "data/sources.md#d03"
+          }
+        ]
+      }
+    },
+    {
+      "id": "F04",
+      "command": [
+        "python",
+        "alpha.py",
+        "search",
+        "--simulate-failure"
+      ],
+      "input": {
+        "query": "защитить сварочный участок занавесом"
+      },
+      "exit_code": 0,
+      "stderr": "Ожидание ответа поискового модуля…\n",
+      "response": {
+        "status": "no_matches",
+        "mode": "baseline",
+        "versions": {
+          "model": "tfidf-1.0",
+          "catalog": "demo-1.0",
+          "lexicon": null,
+          "idf_sha256": "57bca3d213a51abcc5224cc24632cb761e0737e7c6a34394d4e30954a4468ef5"
+        },
+        "score_semantics": "cosine_similarity",
+        "fallback": true,
+        "fallback_reason": "lexicon_unavailable",
+        "human_decision_required": true,
+        "results": []
+      }
+    },
+    {
+      "id": "F05",
+      "command": [
+        "python",
+        "alpha.py",
+        "search"
+      ],
+      "input": {
+        "query": "сварочная штора"
+      },
+      "exit_code": 0,
+      "stderr": "Ожидание ответа поискового модуля…\n",
+      "response": {
+        "status": "ok",
+        "mode": "lexicon",
+        "versions": {
+          "model": "tfidf-1.0",
+          "catalog": "demo-1.0",
+          "lexicon": "1.0",
+          "idf_sha256": "57bca3d213a51abcc5224cc24632cb761e0737e7c6a34394d4e30954a4468ef5"
+        },
+        "score_semantics": "cosine_similarity",
+        "fallback": false,
+        "fallback_reason": null,
+        "human_decision_required": true,
+        "results": [
+          {
+            "document_id": "D03",
+            "score": 0.8660254037844388,
+            "source_ref": "data/sources.md#d03"
+          }
+        ]
+      }
+    },
+    {
+      "id": "F06",
+      "command": [
+        "python",
+        "alpha.py",
+        "search"
+      ],
+      "input": {
+        "query": "не сварочная штора"
+      },
+      "exit_code": 0,
+      "stderr": "Ожидание ответа поискового модуля…\n",
+      "response": {
+        "status": "ok",
+        "mode": "lexicon",
+        "versions": {
+          "model": "tfidf-1.0",
+          "catalog": "demo-1.0",
+          "lexicon": "1.0",
+          "idf_sha256": "57bca3d213a51abcc5224cc24632cb761e0737e7c6a34394d4e30954a4468ef5"
+        },
+        "score_semantics": "cosine_similarity",
+        "fallback": false,
+        "fallback_reason": null,
+        "human_decision_required": true,
+        "results": [
+          {
+            "document_id": "D03",
+            "score": 0.8660254037844388,
+            "source_ref": "data/sources.md#d03"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C01",
+      "command": [
+        "python",
+        "alpha.py",
+        "search"
+      ],
+      "input": {
+        "query": "закрытыймакет"
+      },
+      "exit_code": 0,
+      "stderr": "Ожидание ответа поискового модуля…\n",
+      "response": {
+        "status": "no_matches",
+        "mode": "lexicon",
+        "versions": {
+          "model": "tfidf-1.0",
+          "catalog": "demo-1.0",
+          "lexicon": "1.0",
+          "idf_sha256": "57bca3d213a51abcc5224cc24632cb761e0737e7c6a34394d4e30954a4468ef5"
+        },
+        "score_semantics": "cosine_similarity",
+        "fallback": false,
+        "fallback_reason": null,
+        "human_decision_required": true,
+        "results": []
+      }
+    },
+    {
+      "id": "C02",
+      "command": [
+        "python",
+        "alpha.py",
+        "search",
+        "--simulate-failure"
+      ],
+      "input": {
+        "query": "закрытыймакет"
+      },
+      "exit_code": 0,
+      "stderr": "Ожидание ответа поискового модуля…\n",
+      "response": {
+        "status": "no_matches",
+        "mode": "baseline",
+        "versions": {
+          "model": "tfidf-1.0",
+          "catalog": "demo-1.0",
+          "lexicon": null,
+          "idf_sha256": "57bca3d213a51abcc5224cc24632cb761e0737e7c6a34394d4e30954a4468ef5"
+        },
+        "score_semantics": "cosine_similarity",
+        "fallback": true,
+        "fallback_reason": "lexicon_unavailable",
+        "human_decision_required": true,
+        "results": []
+      }
+    },
+    {
+      "id": "C03",
+      "command": [
+        "python",
+        "alpha.py",
+        "source",
+        "D99"
+      ],
+      "input": null,
+      "exit_code": 3,
+      "stderr": "",
+      "response": {
+        "status": "access_denied",
+        "error": "record_unavailable",
+        "model_updated": false
+      }
+    },
+    {
+      "id": "C04",
+      "command": [
+        "python",
+        "feedback.py",
+        "submit"
+      ],
+      "input": {
+        "record_id": "D99",
+        "action": "select"
+      },
+      "exit_code": 3,
+      "stderr": "",
+      "response": {
+        "status": "access_denied",
+        "error": "record_unavailable",
+        "model_updated": false
+      }
+    },
+    {
+      "id": "C05",
+      "command": [
+        "python",
+        "alpha.py",
+        "--config",
+        "missing-policy.json",
+        "search",
+        "--simulate-failure"
+      ],
+      "input": {
+        "query": "защитить сварочный участок занавесом"
+      },
+      "exit_code": 4,
+      "stderr": "Ожидание ответа поискового модуля…\n",
+      "response": {
+        "status": "unavailable",
+        "error": "access_policy_unavailable",
+        "mode": null,
+        "versions": {
+          "model": "tfidf-1.0",
+          "catalog": "demo-1.0",
+          "lexicon": null,
+          "idf_sha256": null
+        },
+        "score_semantics": "cosine_similarity",
+        "fallback": false,
+        "fallback_reason": null,
+        "human_decision_required": false,
+        "results": []
+      }
+    },
+    {
+      "id": "C06",
+      "command": [
+        "python",
+        "feedback.py",
+        "submit"
+      ],
+      "input": {
+        "record_id": "D03",
+        "action": "correct",
+        "proposed_description": "Восстановить защитную штору на сварочном месте."
+      },
+      "exit_code": 0,
+      "stderr": "",
+      "response": {
+        "status": "pending_review",
+        "event": {
+          "event_id": 1,
+          "catalog_version": "demo-1.0",
+          "record_id": "D03",
+          "source_ref": "data/sources.md#d03",
+          "action": "correct",
+          "role": "author_demo",
+          "proposed_description": "Восстановить защитную штору на сварочном месте.",
+          "reason": null,
+          "status": "pending_review",
+          "created_at": "2026-12-01T13:37:16+00:00",
+          "reviewer_role": null,
+          "review_reason": null,
+          "reviewed_at": null
+        },
+        "model_updated": false
+      }
+    },
+    {
+      "id": "C07",
+      "command": [
+        "python",
+        "feedback.py",
+        "review"
+      ],
+      "input": {
+        "event_id": 1,
+        "decision": "approve",
+        "reason": "Формулировка соответствует учебному источнику."
+      },
+      "exit_code": 0,
+      "stderr": "",
+      "response": {
+        "status": "approved",
+        "event": {
+          "event_id": 1,
+          "catalog_version": "demo-1.0",
+          "record_id": "D03",
+          "source_ref": "data/sources.md#d03",
+          "action": "correct",
+          "role": "author_demo",
+          "proposed_description": "Восстановить защитную штору на сварочном месте.",
+          "reason": null,
+          "status": "approved",
+          "created_at": "2026-12-01T13:37:16+00:00",
+          "reviewer_role": "reviewer_demo",
+          "review_reason": "Формулировка соответствует учебному источнику.",
+          "reviewed_at": "2026-12-01T13:37:17+00:00"
+        },
+        "model_updated": false
+      }
+    },
+    {
+      "id": "C08",
+      "command": [
+        "python",
+        "alpha.py",
+        "search"
+      ],
+      "input": {
+        "query": "защитить сварочный участок занавесом"
+      },
+      "exit_code": 0,
+      "stderr": "Ожидание ответа поискового модуля…\n",
+      "response": {
+        "status": "ok",
+        "mode": "lexicon",
+        "versions": {
+          "model": "tfidf-1.0",
+          "catalog": "demo-1.0",
+          "lexicon": "1.0",
+          "idf_sha256": "57bca3d213a51abcc5224cc24632cb761e0737e7c6a34394d4e30954a4468ef5"
+        },
+        "score_semantics": "cosine_similarity",
+        "fallback": false,
+        "fallback_reason": null,
+        "human_decision_required": true,
+        "results": [
+          {
+            "document_id": "D03",
+            "score": 0.8660254037844388,
+            "source_ref": "data/sources.md#d03"
+          }
+        ]
+      }
+    }
+  ]
+}

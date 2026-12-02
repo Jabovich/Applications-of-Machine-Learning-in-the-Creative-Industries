@@ -1,0 +1,192 @@
+{
+  "duration_seconds": 10.691026,
+  "steps": [
+    {
+      "name": "1. Найти пример по синонимическому запросу",
+      "command": "printf '%s\\n' '{\"query\": \"защитить сварочный участок занавесом\"}' | python alpha.py search",
+      "input": {
+        "query": "защитить сварочный участок занавесом"
+      },
+      "exit_code": 0,
+      "response": {
+        "status": "ok",
+        "mode": "lexicon",
+        "versions": {
+          "model": "tfidf-1.0",
+          "catalog": "demo-1.0",
+          "lexicon": "1.0",
+          "idf_sha256": "57bca3d213a51abcc5224cc24632cb761e0737e7c6a34394d4e30954a4468ef5"
+        },
+        "score_semantics": "cosine_similarity",
+        "fallback": false,
+        "fallback_reason": null,
+        "human_decision_required": true,
+        "results": [
+          {
+            "document_id": "D03",
+            "score": 0.8660254037844388,
+            "source_ref": "data/sources.md#d03"
+          }
+        ]
+      },
+      "terminal_output": "Ожидание ответа поискового модуля…\n{\"status\": \"ok\", \"mode\": \"lexicon\", \"versions\": {\"model\": \"tfidf-1.0\", \"catalog\": \"demo-1.0\", \"lexicon\": \"1.0\", \"idf_sha256\": \"57bca3d213a51abcc5224cc24632cb761e0737e7c6a34394d4e30954a4468ef5\"}, \"score_semantics\": \"cosine_similarity\", \"fallback\": false, \"fallback_reason\": null, \"human_decision_required\": true, \"results\": [{\"document_id\": \"D03\", \"score\": 0.8660254037844388, \"source_ref\": \"data/sources.md#d03\"}]}\n"
+    },
+    {
+      "name": "2. Открыть источник",
+      "command": "python alpha.py source D03",
+      "input": null,
+      "exit_code": 0,
+      "response": {
+        "status": "ok",
+        "document_id": "D03",
+        "source_ref": "data/sources.md#d03",
+        "catalog_version": "demo-1.0",
+        "excerpt": "**Сварочная штора.** Предлагается восстановить защитную штору, отделяющую сварочное место. Подходящую защиту должен подтвердить ответственный за участок."
+      },
+      "terminal_output": "{\"status\": \"ok\", \"document_id\": \"D03\", \"source_ref\": \"data/sources.md#d03\", \"catalog_version\": \"demo-1.0\", \"excerpt\": \"**Сварочная штора.** Предлагается восстановить защитную штору, отделяющую сварочное место. Подходящую защиту должен подтвердить ответственный за участок.\"}\n"
+    },
+    {
+      "name": "3. Выбрать пример",
+      "command": "python alpha.py select D03",
+      "input": null,
+      "exit_code": 0,
+      "response": {
+        "status": "recorded",
+        "event": {
+          "event_id": 1,
+          "catalog_version": "demo-1.0",
+          "record_id": "D03",
+          "source_ref": "data/sources.md#d03",
+          "action": "select",
+          "role": "author_demo",
+          "proposed_description": null,
+          "reason": null,
+          "status": "recorded",
+          "created_at": "2026-12-01T13:20:49+00:00",
+          "reviewer_role": null,
+          "review_reason": null,
+          "reviewed_at": null
+        },
+        "model_updated": false
+      },
+      "terminal_output": "{\"status\": \"recorded\", \"event\": {\"event_id\": 1, \"catalog_version\": \"demo-1.0\", \"record_id\": \"D03\", \"source_ref\": \"data/sources.md#d03\", \"action\": \"select\", \"role\": \"author_demo\", \"proposed_description\": null, \"reason\": null, \"status\": \"recorded\", \"created_at\": \"2026-12-01T13:20:49+00:00\", \"reviewer_role\": null, \"review_reason\": null, \"reviewed_at\": null}, \"model_updated\": false}\n"
+    },
+    {
+      "name": "4. Прочитать сохранённый выбор из SQLite",
+      "command": "python alpha.py selection 1",
+      "input": null,
+      "exit_code": 0,
+      "response": {
+        "status": "recorded",
+        "event": {
+          "event_id": 1,
+          "catalog_version": "demo-1.0",
+          "record_id": "D03",
+          "source_ref": "data/sources.md#d03",
+          "action": "select",
+          "role": "author_demo",
+          "proposed_description": null,
+          "reason": null,
+          "status": "recorded",
+          "created_at": "2026-12-01T13:20:49+00:00",
+          "reviewer_role": null,
+          "review_reason": null,
+          "reviewed_at": null
+        },
+        "model_updated": false
+      },
+      "terminal_output": "{\"status\": \"recorded\", \"event\": {\"event_id\": 1, \"catalog_version\": \"demo-1.0\", \"record_id\": \"D03\", \"source_ref\": \"data/sources.md#d03\", \"action\": \"select\", \"role\": \"author_demo\", \"proposed_description\": null, \"reason\": null, \"status\": \"recorded\", \"created_at\": \"2026-12-01T13:20:49+00:00\", \"reviewer_role\": null, \"review_reason\": null, \"reviewed_at\": null}, \"model_updated\": false}\n"
+    },
+    {
+      "name": "5. Отправить пустой запрос",
+      "command": "printf '%s\\n' '{\"query\": \"   \"}' | python alpha.py search",
+      "input": {
+        "query": "   "
+      },
+      "exit_code": 2,
+      "response": {
+        "status": "invalid_query",
+        "error": "empty_query",
+        "mode": null,
+        "versions": {
+          "model": "tfidf-1.0",
+          "catalog": "demo-1.0",
+          "lexicon": null,
+          "idf_sha256": null
+        },
+        "score_semantics": "cosine_similarity",
+        "fallback": false,
+        "fallback_reason": null,
+        "human_decision_required": false,
+        "results": []
+      },
+      "terminal_output": "Ожидание ответа поискового модуля…\n{\"status\": \"invalid_query\", \"error\": \"empty_query\", \"mode\": null, \"versions\": {\"model\": \"tfidf-1.0\", \"catalog\": \"demo-1.0\", \"lexicon\": null, \"idf_sha256\": null}, \"score_semantics\": \"cosine_similarity\", \"fallback\": false, \"fallback_reason\": null, \"human_decision_required\": false, \"results\": []}\n"
+    },
+    {
+      "name": "6. Отправить корректный запрос без совпадений",
+      "command": "printf '%s\\n' '{\"query\": \"minimalist abstract poster\"}' | python alpha.py search",
+      "input": {
+        "query": "minimalist abstract poster"
+      },
+      "exit_code": 0,
+      "response": {
+        "status": "no_matches",
+        "mode": "lexicon",
+        "versions": {
+          "model": "tfidf-1.0",
+          "catalog": "demo-1.0",
+          "lexicon": "1.0",
+          "idf_sha256": "57bca3d213a51abcc5224cc24632cb761e0737e7c6a34394d4e30954a4468ef5"
+        },
+        "score_semantics": "cosine_similarity",
+        "fallback": false,
+        "fallback_reason": null,
+        "human_decision_required": true,
+        "results": []
+      },
+      "terminal_output": "Ожидание ответа поискового модуля…\n{\"status\": \"no_matches\", \"mode\": \"lexicon\", \"versions\": {\"model\": \"tfidf-1.0\", \"catalog\": \"demo-1.0\", \"lexicon\": \"1.0\", \"idf_sha256\": \"57bca3d213a51abcc5224cc24632cb761e0737e7c6a34394d4e30954a4468ef5\"}, \"score_semantics\": \"cosine_similarity\", \"fallback\": false, \"fallback_reason\": null, \"human_decision_required\": true, \"results\": []}\n"
+    },
+    {
+      "name": "7. Смоделировать отказ словаря",
+      "command": "printf '%s\\n' '{\"query\": \"недостаточное освещение\"}' | python alpha.py search --simulate-failure",
+      "input": {
+        "query": "недостаточное освещение"
+      },
+      "exit_code": 0,
+      "response": {
+        "status": "fallback",
+        "mode": "baseline",
+        "versions": {
+          "model": "tfidf-1.0",
+          "catalog": "demo-1.0",
+          "lexicon": null,
+          "idf_sha256": "57bca3d213a51abcc5224cc24632cb761e0737e7c6a34394d4e30954a4468ef5"
+        },
+        "score_semantics": "cosine_similarity",
+        "fallback": true,
+        "fallback_reason": "lexicon_unavailable",
+        "human_decision_required": true,
+        "results": [
+          {
+            "document_id": "D05",
+            "score": 1.0,
+            "source_ref": "data/sources.md#d05"
+          },
+          {
+            "document_id": "D01",
+            "score": 0.6546536707079773,
+            "source_ref": "data/sources.md#d01"
+          }
+        ]
+      },
+      "terminal_output": "Ожидание ответа поискового модуля…\n{\"status\": \"fallback\", \"mode\": \"baseline\", \"versions\": {\"model\": \"tfidf-1.0\", \"catalog\": \"demo-1.0\", \"lexicon\": null, \"idf_sha256\": \"57bca3d213a51abcc5224cc24632cb761e0737e7c6a34394d4e30954a4468ef5\"}, \"score_semantics\": \"cosine_similarity\", \"fallback\": true, \"fallback_reason\": \"lexicon_unavailable\", \"human_decision_required\": true, \"results\": [{\"document_id\": \"D05\", \"score\": 1.0, \"source_ref\": \"data/sources.md#d05\"}, {\"document_id\": \"D01\", \"score\": 0.6546536707079773, \"source_ref\": \"data/sources.md#d01\"}]}\n"
+    }
+  ],
+  "data_sha256": {
+    "access.json": "87bf1092c1024f5b726e593400657bede6458c95864f443f296d9e4fc222a3d5",
+    "catalog.json": "ba8f26398a70f2f7805453b59543e870ed25104656683434cec94ac509fd00c2",
+    "lexicon.json": "d3197f7c4ca2d9918b68bc45cff37d000a70fea75ec885b35cb8d77aab5b6e89",
+    "sources.md": "5d397fa434c15758b13787c8a7f7cb648f19ace8e43f351a6c8c21e66298abd3"
+  },
+  "data_unchanged": true
+}
