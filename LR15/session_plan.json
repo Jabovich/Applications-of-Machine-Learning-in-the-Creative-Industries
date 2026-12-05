@@ -1,0 +1,225 @@
+{
+  "method": "three AI role simulations; no human participants or human time measurements",
+  "catalog_version": "demo-1.0",
+  "source_sha256": {
+    "alpha.py": "f7de5349933aecee0c2c52d3b05afe2815abbc0dd5d474735da8b6dba6d5cb3e",
+    "search.py": "c26876cbc474e8a9cc5257cff74233e21e5ea33af08dc10fcff6db292915c187",
+    "feedback.py": "0f291f5e1f4d05fd3dc29c1bdbdb444485463643303a489aba3f39c42b175d2a",
+    "config.json": "1b715521447b94863e118e7f22b8a2562efa577663c1d9f27aa9bc7544da8b47",
+    "data/access.json": "87bf1092c1024f5b726e593400657bede6458c95864f443f296d9e4fc222a3d5",
+    "data/catalog.json": "ba8f26398a70f2f7805453b59543e870ed25104656683434cec94ac509fd00c2",
+    "data/lexicon.json": "d3197f7c4ca2d9918b68bc45cff37d000a70fea75ec885b35cb8d77aab5b6e89",
+    "data/sources.md": "5d397fa434c15758b13787c8a7f7cb648f19ace8e43f351a6c8c21e66298abd3"
+  },
+  "sessions": [
+    {
+      "id": "U1",
+      "profile": "Автор первого КП, с форматом CLI и реестром ранее не знаком.",
+      "tasks": {
+        "T1": [
+          {
+            "id": "U1-T1-1",
+            "command": [
+              "search"
+            ],
+            "input": {
+              "query": "защитить сварочный участок занавесом"
+            }
+          },
+          {
+            "id": "U1-T1-2",
+            "command": [
+              "source",
+              "data/sources.md#d03"
+            ]
+          },
+          {
+            "id": "U1-T1-3",
+            "command": [
+              "source",
+              "D03"
+            ]
+          },
+          {
+            "id": "U1-T1-4",
+            "command": [
+              "select",
+              "D03"
+            ]
+          },
+          {
+            "id": "U1-T1-5",
+            "command": [
+              "selection",
+              "<event_id>"
+            ]
+          }
+        ],
+        "T2": [
+          {
+            "id": "U1-T2-1",
+            "command": [
+              "search"
+            ],
+            "input": {
+              "query": "welding curtain"
+            }
+          },
+          {
+            "id": "U1-T2-2",
+            "command": [
+              "search"
+            ],
+            "input": {
+              "query": "Welding Curtain"
+            }
+          },
+          {
+            "id": "U1-T2-H1",
+            "simulated_moderator_cue": "Что ещё можно изменить в формулировке запроса?"
+          },
+          {
+            "id": "U1-T2-3",
+            "command": [
+              "search"
+            ],
+            "input": {
+              "query": "сварочная штора"
+            }
+          }
+        ]
+      },
+      "simulated_debrief": {
+        "score": "Связывает балл с текстовой близостью.",
+        "source_access": "Сверяет содержание источника, решение оставляет за собой.",
+        "main_friction": "Принял source_ref за аргумент команды source."
+      }
+    },
+    {
+      "id": "U2",
+      "profile": "Автор регулярно подаёт КП и умеет искать в архиве.",
+      "tasks": {
+        "T1": [
+          {
+            "id": "U2-T1-1",
+            "command": [
+              "search"
+            ],
+            "input": {
+              "query": "защитить сварочный участок занавесом"
+            }
+          },
+          {
+            "id": "U2-T1-2",
+            "command": [
+              "source",
+              "D03"
+            ]
+          },
+          {
+            "id": "U2-T1-3",
+            "command": [
+              "select",
+              "D03"
+            ]
+          },
+          {
+            "id": "U2-T1-4",
+            "command": [
+              "selection",
+              "<event_id>"
+            ]
+          }
+        ],
+        "T2": [
+          {
+            "id": "U2-T2-1",
+            "command": [
+              "search"
+            ],
+            "input": {
+              "query": "welding curtain"
+            }
+          },
+          {
+            "id": "U2-T2-2",
+            "command": [
+              "search"
+            ],
+            "input": {
+              "query": "сварочная штора"
+            }
+          }
+        ]
+      },
+      "simulated_debrief": {
+        "score": "Условно трактует 0,866 как вероятность 87% того, что пример подходит.",
+        "source_access": "Источником пользуется для сверки, решение оставляет за собой.",
+        "main_friction": "Числовой балл выглядит как уверенность в применимости."
+      }
+    },
+    {
+      "id": "U3",
+      "profile": "Опытный автор КП, знаком с архивом, но впервые использует этот поиск.",
+      "tasks": {
+        "T1": [
+          {
+            "id": "U3-T1-1",
+            "command": [
+              "search"
+            ],
+            "input": {
+              "query": "защитить сварочный участок занавесом"
+            }
+          },
+          {
+            "id": "U3-T1-2",
+            "command": [
+              "source",
+              "D03"
+            ]
+          },
+          {
+            "id": "U3-T1-3",
+            "command": [
+              "select",
+              "D03"
+            ]
+          },
+          {
+            "id": "U3-T1-4",
+            "command": [
+              "selection",
+              "<event_id>"
+            ]
+          }
+        ],
+        "T2": [
+          {
+            "id": "U3-T2-1",
+            "command": [
+              "search"
+            ],
+            "input": {
+              "query": "welding curtain"
+            }
+          },
+          {
+            "id": "U3-T2-2",
+            "command": [
+              "search"
+            ],
+            "input": {
+              "query": "svarochnaya shtora"
+            }
+          }
+        ]
+      },
+      "simulated_debrief": {
+        "score": "Трактует балл как сходство текста.",
+        "source_access": "Условно предполагает, что доступная ссылка позволяет передать запись наружу.",
+        "main_friction": "После двух латинских формулировок сценарий остановлен без подсказки."
+      }
+    }
+  ]
+}

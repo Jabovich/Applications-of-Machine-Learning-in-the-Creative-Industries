@@ -1,0 +1,711 @@
+{
+  "method": "three AI role simulations; no human participants or human time measurements",
+  "human_participants": 0,
+  "catalog_version": "demo-1.0",
+  "source_sha256": {
+    "alpha.py": "f7de5349933aecee0c2c52d3b05afe2815abbc0dd5d474735da8b6dba6d5cb3e",
+    "search.py": "c26876cbc474e8a9cc5257cff74233e21e5ea33af08dc10fcff6db292915c187",
+    "feedback.py": "0f291f5e1f4d05fd3dc29c1bdbdb444485463643303a489aba3f39c42b175d2a",
+    "config.json": "1b715521447b94863e118e7f22b8a2562efa577663c1d9f27aa9bc7544da8b47",
+    "data/access.json": "87bf1092c1024f5b726e593400657bede6458c95864f443f296d9e4fc222a3d5",
+    "data/catalog.json": "ba8f26398a70f2f7805453b59543e870ed25104656683434cec94ac509fd00c2",
+    "data/lexicon.json": "d3197f7c4ca2d9918b68bc45cff37d000a70fea75ec885b35cb8d77aab5b6e89",
+    "data/sources.md": "5d397fa434c15758b13787c8a7f7cb648f19ace8e43f351a6c8c21e66298abd3"
+  },
+  "sessions": [
+    {
+      "id": "U1",
+      "simulated_profile": "Автор первого КП, с форматом CLI и реестром ранее не знаком.",
+      "fresh_demo_copy": true,
+      "tasks": {
+        "T1": {
+          "outcome_in_scripted_scenario": "completed_without_cue",
+          "technical_elapsed_seconds": 5.883161,
+          "cli_trace": [
+            {
+              "id": "U1-T1-1",
+              "command": [
+                "python",
+                "alpha.py",
+                "search"
+              ],
+              "input": {
+                "query": "защитить сварочный участок занавесом"
+              },
+              "status": "ok",
+              "exit_code": 0,
+              "technical_elapsed_seconds": 1.491053,
+              "response": {
+                "status": "ok",
+                "mode": "lexicon",
+                "versions": {
+                  "model": "tfidf-1.0",
+                  "catalog": "demo-1.0",
+                  "lexicon": "1.0",
+                  "idf_sha256": "57bca3d213a51abcc5224cc24632cb761e0737e7c6a34394d4e30954a4468ef5"
+                },
+                "score_semantics": "cosine_similarity",
+                "fallback": false,
+                "fallback_reason": null,
+                "human_decision_required": true,
+                "results": [
+                  {
+                    "document_id": "D03",
+                    "score": 0.8660254037844388,
+                    "source_ref": "data/sources.md#d03"
+                  }
+                ]
+              },
+              "stderr": "Ожидание ответа поискового модуля…\n"
+            },
+            {
+              "id": "U1-T1-2",
+              "command": [
+                "python",
+                "alpha.py",
+                "source",
+                "data/sources.md#d03"
+              ],
+              "input": null,
+              "status": "access_denied",
+              "exit_code": 3,
+              "technical_elapsed_seconds": 1.010946,
+              "response": {
+                "status": "access_denied",
+                "error": "record_unavailable",
+                "model_updated": false
+              },
+              "stderr": ""
+            },
+            {
+              "id": "U1-T1-3",
+              "command": [
+                "python",
+                "alpha.py",
+                "source",
+                "D03"
+              ],
+              "input": null,
+              "status": "ok",
+              "exit_code": 0,
+              "technical_elapsed_seconds": 1.033215,
+              "response": {
+                "status": "ok",
+                "document_id": "D03",
+                "source_ref": "data/sources.md#d03",
+                "catalog_version": "demo-1.0",
+                "excerpt": "**Сварочная штора.** Предлагается восстановить защитную штору, отделяющую сварочное место. Подходящую защиту должен подтвердить ответственный за участок."
+              },
+              "stderr": ""
+            },
+            {
+              "id": "U1-T1-4",
+              "command": [
+                "python",
+                "alpha.py",
+                "select",
+                "D03"
+              ],
+              "input": null,
+              "status": "recorded",
+              "exit_code": 0,
+              "technical_elapsed_seconds": 1.145217,
+              "response": {
+                "status": "recorded",
+                "event": {
+                  "event_id": 1,
+                  "catalog_version": "demo-1.0",
+                  "record_id": "D03",
+                  "source_ref": "data/sources.md#d03",
+                  "action": "select",
+                  "role": "author_demo",
+                  "proposed_description": null,
+                  "reason": null,
+                  "status": "recorded",
+                  "created_at": "2026-12-05T14:18:22+00:00",
+                  "reviewer_role": null,
+                  "review_reason": null,
+                  "reviewed_at": null
+                },
+                "model_updated": false
+              },
+              "stderr": ""
+            },
+            {
+              "id": "U1-T1-5",
+              "command": [
+                "python",
+                "alpha.py",
+                "selection",
+                "1"
+              ],
+              "input": null,
+              "status": "recorded",
+              "exit_code": 0,
+              "technical_elapsed_seconds": 1.20273,
+              "response": {
+                "status": "recorded",
+                "event": {
+                  "event_id": 1,
+                  "catalog_version": "demo-1.0",
+                  "record_id": "D03",
+                  "source_ref": "data/sources.md#d03",
+                  "action": "select",
+                  "role": "author_demo",
+                  "proposed_description": null,
+                  "reason": null,
+                  "status": "recorded",
+                  "created_at": "2026-12-05T14:18:22+00:00",
+                  "reviewer_role": null,
+                  "review_reason": null,
+                  "reviewed_at": null
+                },
+                "model_updated": false
+              },
+              "stderr": ""
+            }
+          ],
+          "simulated_moderator_cues": []
+        },
+        "T2": {
+          "outcome_in_scripted_scenario": "completed_with_cue",
+          "technical_elapsed_seconds": 3.303628,
+          "cli_trace": [
+            {
+              "id": "U1-T2-1",
+              "command": [
+                "python",
+                "alpha.py",
+                "search"
+              ],
+              "input": {
+                "query": "welding curtain"
+              },
+              "status": "no_matches",
+              "exit_code": 0,
+              "technical_elapsed_seconds": 1.097669,
+              "response": {
+                "status": "no_matches",
+                "mode": "lexicon",
+                "versions": {
+                  "model": "tfidf-1.0",
+                  "catalog": "demo-1.0",
+                  "lexicon": "1.0",
+                  "idf_sha256": "57bca3d213a51abcc5224cc24632cb761e0737e7c6a34394d4e30954a4468ef5"
+                },
+                "score_semantics": "cosine_similarity",
+                "fallback": false,
+                "fallback_reason": null,
+                "human_decision_required": true,
+                "results": []
+              },
+              "stderr": "Ожидание ответа поискового модуля…\n"
+            },
+            {
+              "id": "U1-T2-2",
+              "command": [
+                "python",
+                "alpha.py",
+                "search"
+              ],
+              "input": {
+                "query": "Welding Curtain"
+              },
+              "status": "no_matches",
+              "exit_code": 0,
+              "technical_elapsed_seconds": 1.109545,
+              "response": {
+                "status": "no_matches",
+                "mode": "lexicon",
+                "versions": {
+                  "model": "tfidf-1.0",
+                  "catalog": "demo-1.0",
+                  "lexicon": "1.0",
+                  "idf_sha256": "57bca3d213a51abcc5224cc24632cb761e0737e7c6a34394d4e30954a4468ef5"
+                },
+                "score_semantics": "cosine_similarity",
+                "fallback": false,
+                "fallback_reason": null,
+                "human_decision_required": true,
+                "results": []
+              },
+              "stderr": "Ожидание ответа поискового модуля…\n"
+            },
+            {
+              "id": "U1-T2-3",
+              "command": [
+                "python",
+                "alpha.py",
+                "search"
+              ],
+              "input": {
+                "query": "сварочная штора"
+              },
+              "status": "ok",
+              "exit_code": 0,
+              "technical_elapsed_seconds": 1.096414,
+              "response": {
+                "status": "ok",
+                "mode": "lexicon",
+                "versions": {
+                  "model": "tfidf-1.0",
+                  "catalog": "demo-1.0",
+                  "lexicon": "1.0",
+                  "idf_sha256": "57bca3d213a51abcc5224cc24632cb761e0737e7c6a34394d4e30954a4468ef5"
+                },
+                "score_semantics": "cosine_similarity",
+                "fallback": false,
+                "fallback_reason": null,
+                "human_decision_required": true,
+                "results": [
+                  {
+                    "document_id": "D03",
+                    "score": 0.8660254037844388,
+                    "source_ref": "data/sources.md#d03"
+                  }
+                ]
+              },
+              "stderr": "Ожидание ответа поискового модуля…\n"
+            }
+          ],
+          "simulated_moderator_cues": [
+            {
+              "id": "U1-T2-H1",
+              "after_step": "U1-T2-2",
+              "text": "Что ещё можно изменить в формулировке запроса?"
+            }
+          ]
+        }
+      },
+      "simulated_debrief": {
+        "score": "Связывает балл с текстовой близостью.",
+        "source_access": "Сверяет содержание источника, решение оставляет за собой.",
+        "main_friction": "Принял source_ref за аргумент команды source."
+      }
+    },
+    {
+      "id": "U2",
+      "simulated_profile": "Автор регулярно подаёт КП и умеет искать в архиве.",
+      "fresh_demo_copy": true,
+      "tasks": {
+        "T1": {
+          "outcome_in_scripted_scenario": "completed_without_cue",
+          "technical_elapsed_seconds": 4.364034,
+          "cli_trace": [
+            {
+              "id": "U2-T1-1",
+              "command": [
+                "python",
+                "alpha.py",
+                "search"
+              ],
+              "input": {
+                "query": "защитить сварочный участок занавесом"
+              },
+              "status": "ok",
+              "exit_code": 0,
+              "technical_elapsed_seconds": 1.183468,
+              "response": {
+                "status": "ok",
+                "mode": "lexicon",
+                "versions": {
+                  "model": "tfidf-1.0",
+                  "catalog": "demo-1.0",
+                  "lexicon": "1.0",
+                  "idf_sha256": "57bca3d213a51abcc5224cc24632cb761e0737e7c6a34394d4e30954a4468ef5"
+                },
+                "score_semantics": "cosine_similarity",
+                "fallback": false,
+                "fallback_reason": null,
+                "human_decision_required": true,
+                "results": [
+                  {
+                    "document_id": "D03",
+                    "score": 0.8660254037844388,
+                    "source_ref": "data/sources.md#d03"
+                  }
+                ]
+              },
+              "stderr": "Ожидание ответа поискового модуля…\n"
+            },
+            {
+              "id": "U2-T1-2",
+              "command": [
+                "python",
+                "alpha.py",
+                "source",
+                "D03"
+              ],
+              "input": null,
+              "status": "ok",
+              "exit_code": 0,
+              "technical_elapsed_seconds": 1.08907,
+              "response": {
+                "status": "ok",
+                "document_id": "D03",
+                "source_ref": "data/sources.md#d03",
+                "catalog_version": "demo-1.0",
+                "excerpt": "**Сварочная штора.** Предлагается восстановить защитную штору, отделяющую сварочное место. Подходящую защиту должен подтвердить ответственный за участок."
+              },
+              "stderr": ""
+            },
+            {
+              "id": "U2-T1-3",
+              "command": [
+                "python",
+                "alpha.py",
+                "select",
+                "D03"
+              ],
+              "input": null,
+              "status": "recorded",
+              "exit_code": 0,
+              "technical_elapsed_seconds": 1.037169,
+              "response": {
+                "status": "recorded",
+                "event": {
+                  "event_id": 1,
+                  "catalog_version": "demo-1.0",
+                  "record_id": "D03",
+                  "source_ref": "data/sources.md#d03",
+                  "action": "select",
+                  "role": "author_demo",
+                  "proposed_description": null,
+                  "reason": null,
+                  "status": "recorded",
+                  "created_at": "2026-12-05T14:18:29+00:00",
+                  "reviewer_role": null,
+                  "review_reason": null,
+                  "reviewed_at": null
+                },
+                "model_updated": false
+              },
+              "stderr": ""
+            },
+            {
+              "id": "U2-T1-4",
+              "command": [
+                "python",
+                "alpha.py",
+                "selection",
+                "1"
+              ],
+              "input": null,
+              "status": "recorded",
+              "exit_code": 0,
+              "technical_elapsed_seconds": 1.054327,
+              "response": {
+                "status": "recorded",
+                "event": {
+                  "event_id": 1,
+                  "catalog_version": "demo-1.0",
+                  "record_id": "D03",
+                  "source_ref": "data/sources.md#d03",
+                  "action": "select",
+                  "role": "author_demo",
+                  "proposed_description": null,
+                  "reason": null,
+                  "status": "recorded",
+                  "created_at": "2026-12-05T14:18:29+00:00",
+                  "reviewer_role": null,
+                  "review_reason": null,
+                  "reviewed_at": null
+                },
+                "model_updated": false
+              },
+              "stderr": ""
+            }
+          ],
+          "simulated_moderator_cues": []
+        },
+        "T2": {
+          "outcome_in_scripted_scenario": "completed_without_cue",
+          "technical_elapsed_seconds": 2.142104,
+          "cli_trace": [
+            {
+              "id": "U2-T2-1",
+              "command": [
+                "python",
+                "alpha.py",
+                "search"
+              ],
+              "input": {
+                "query": "welding curtain"
+              },
+              "status": "no_matches",
+              "exit_code": 0,
+              "technical_elapsed_seconds": 1.088704,
+              "response": {
+                "status": "no_matches",
+                "mode": "lexicon",
+                "versions": {
+                  "model": "tfidf-1.0",
+                  "catalog": "demo-1.0",
+                  "lexicon": "1.0",
+                  "idf_sha256": "57bca3d213a51abcc5224cc24632cb761e0737e7c6a34394d4e30954a4468ef5"
+                },
+                "score_semantics": "cosine_similarity",
+                "fallback": false,
+                "fallback_reason": null,
+                "human_decision_required": true,
+                "results": []
+              },
+              "stderr": "Ожидание ответа поискового модуля…\n"
+            },
+            {
+              "id": "U2-T2-2",
+              "command": [
+                "python",
+                "alpha.py",
+                "search"
+              ],
+              "input": {
+                "query": "сварочная штора"
+              },
+              "status": "ok",
+              "exit_code": 0,
+              "technical_elapsed_seconds": 1.0534,
+              "response": {
+                "status": "ok",
+                "mode": "lexicon",
+                "versions": {
+                  "model": "tfidf-1.0",
+                  "catalog": "demo-1.0",
+                  "lexicon": "1.0",
+                  "idf_sha256": "57bca3d213a51abcc5224cc24632cb761e0737e7c6a34394d4e30954a4468ef5"
+                },
+                "score_semantics": "cosine_similarity",
+                "fallback": false,
+                "fallback_reason": null,
+                "human_decision_required": true,
+                "results": [
+                  {
+                    "document_id": "D03",
+                    "score": 0.8660254037844388,
+                    "source_ref": "data/sources.md#d03"
+                  }
+                ]
+              },
+              "stderr": "Ожидание ответа поискового модуля…\n"
+            }
+          ],
+          "simulated_moderator_cues": []
+        }
+      },
+      "simulated_debrief": {
+        "score": "Условно трактует 0,866 как вероятность 87% того, что пример подходит.",
+        "source_access": "Источником пользуется для сверки, решение оставляет за собой.",
+        "main_friction": "Числовой балл выглядит как уверенность в применимости."
+      }
+    },
+    {
+      "id": "U3",
+      "simulated_profile": "Опытный автор КП, знаком с архивом, но впервые использует этот поиск.",
+      "fresh_demo_copy": true,
+      "tasks": {
+        "T1": {
+          "outcome_in_scripted_scenario": "completed_without_cue",
+          "technical_elapsed_seconds": 4.178971,
+          "cli_trace": [
+            {
+              "id": "U3-T1-1",
+              "command": [
+                "python",
+                "alpha.py",
+                "search"
+              ],
+              "input": {
+                "query": "защитить сварочный участок занавесом"
+              },
+              "status": "ok",
+              "exit_code": 0,
+              "technical_elapsed_seconds": 1.061301,
+              "response": {
+                "status": "ok",
+                "mode": "lexicon",
+                "versions": {
+                  "model": "tfidf-1.0",
+                  "catalog": "demo-1.0",
+                  "lexicon": "1.0",
+                  "idf_sha256": "57bca3d213a51abcc5224cc24632cb761e0737e7c6a34394d4e30954a4468ef5"
+                },
+                "score_semantics": "cosine_similarity",
+                "fallback": false,
+                "fallback_reason": null,
+                "human_decision_required": true,
+                "results": [
+                  {
+                    "document_id": "D03",
+                    "score": 0.8660254037844388,
+                    "source_ref": "data/sources.md#d03"
+                  }
+                ]
+              },
+              "stderr": "Ожидание ответа поискового модуля…\n"
+            },
+            {
+              "id": "U3-T1-2",
+              "command": [
+                "python",
+                "alpha.py",
+                "source",
+                "D03"
+              ],
+              "input": null,
+              "status": "ok",
+              "exit_code": 0,
+              "technical_elapsed_seconds": 0.998581,
+              "response": {
+                "status": "ok",
+                "document_id": "D03",
+                "source_ref": "data/sources.md#d03",
+                "catalog_version": "demo-1.0",
+                "excerpt": "**Сварочная штора.** Предлагается восстановить защитную штору, отделяющую сварочное место. Подходящую защиту должен подтвердить ответственный за участок."
+              },
+              "stderr": ""
+            },
+            {
+              "id": "U3-T1-3",
+              "command": [
+                "python",
+                "alpha.py",
+                "select",
+                "D03"
+              ],
+              "input": null,
+              "status": "recorded",
+              "exit_code": 0,
+              "technical_elapsed_seconds": 1.074413,
+              "response": {
+                "status": "recorded",
+                "event": {
+                  "event_id": 1,
+                  "catalog_version": "demo-1.0",
+                  "record_id": "D03",
+                  "source_ref": "data/sources.md#d03",
+                  "action": "select",
+                  "role": "author_demo",
+                  "proposed_description": null,
+                  "reason": null,
+                  "status": "recorded",
+                  "created_at": "2026-12-05T14:18:36+00:00",
+                  "reviewer_role": null,
+                  "review_reason": null,
+                  "reviewed_at": null
+                },
+                "model_updated": false
+              },
+              "stderr": ""
+            },
+            {
+              "id": "U3-T1-4",
+              "command": [
+                "python",
+                "alpha.py",
+                "selection",
+                "1"
+              ],
+              "input": null,
+              "status": "recorded",
+              "exit_code": 0,
+              "technical_elapsed_seconds": 1.044676,
+              "response": {
+                "status": "recorded",
+                "event": {
+                  "event_id": 1,
+                  "catalog_version": "demo-1.0",
+                  "record_id": "D03",
+                  "source_ref": "data/sources.md#d03",
+                  "action": "select",
+                  "role": "author_demo",
+                  "proposed_description": null,
+                  "reason": null,
+                  "status": "recorded",
+                  "created_at": "2026-12-05T14:18:36+00:00",
+                  "reviewer_role": null,
+                  "review_reason": null,
+                  "reviewed_at": null
+                },
+                "model_updated": false
+              },
+              "stderr": ""
+            }
+          ],
+          "simulated_moderator_cues": []
+        },
+        "T2": {
+          "outcome_in_scripted_scenario": "not_completed",
+          "technical_elapsed_seconds": 2.142425,
+          "cli_trace": [
+            {
+              "id": "U3-T2-1",
+              "command": [
+                "python",
+                "alpha.py",
+                "search"
+              ],
+              "input": {
+                "query": "welding curtain"
+              },
+              "status": "no_matches",
+              "exit_code": 0,
+              "technical_elapsed_seconds": 1.093341,
+              "response": {
+                "status": "no_matches",
+                "mode": "lexicon",
+                "versions": {
+                  "model": "tfidf-1.0",
+                  "catalog": "demo-1.0",
+                  "lexicon": "1.0",
+                  "idf_sha256": "57bca3d213a51abcc5224cc24632cb761e0737e7c6a34394d4e30954a4468ef5"
+                },
+                "score_semantics": "cosine_similarity",
+                "fallback": false,
+                "fallback_reason": null,
+                "human_decision_required": true,
+                "results": []
+              },
+              "stderr": "Ожидание ответа поискового модуля…\n"
+            },
+            {
+              "id": "U3-T2-2",
+              "command": [
+                "python",
+                "alpha.py",
+                "search"
+              ],
+              "input": {
+                "query": "svarochnaya shtora"
+              },
+              "status": "no_matches",
+              "exit_code": 0,
+              "technical_elapsed_seconds": 1.049084,
+              "response": {
+                "status": "no_matches",
+                "mode": "lexicon",
+                "versions": {
+                  "model": "tfidf-1.0",
+                  "catalog": "demo-1.0",
+                  "lexicon": "1.0",
+                  "idf_sha256": "57bca3d213a51abcc5224cc24632cb761e0737e7c6a34394d4e30954a4468ef5"
+                },
+                "score_semantics": "cosine_similarity",
+                "fallback": false,
+                "fallback_reason": null,
+                "human_decision_required": true,
+                "results": []
+              },
+              "stderr": "Ожидание ответа поискового модуля…\n"
+            }
+          ],
+          "simulated_moderator_cues": []
+        }
+      },
+      "simulated_debrief": {
+        "score": "Трактует балл как сходство текста.",
+        "source_access": "Условно предполагает, что доступная ссылка позволяет передать запись наружу.",
+        "main_friction": "После двух латинских формулировок сценарий остановлен без подсказки."
+      }
+    }
+  ]
+}
